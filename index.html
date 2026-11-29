@@ -62,6 +62,20 @@ h2{font-size:1.2rem;font-weight:600;margin:16px 0 8px}
 .part-chip.selected{border-color:var(--accent);background:rgba(129,140,248,.2);transform:scale(1.04)}
 .part-chip.assigned{border-color:var(--green);background:rgba(52,211,153,.12);color:var(--green);cursor:default}
 .part-chip.wrong{border-color:var(--red);background:rgba(248,113,113,.12);color:var(--red)}
+.diff-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0}
+.diff-row span{color:var(--text2);font-size:.85rem;font-family:var(--font)}
+.diff-pill{display:flex;border-radius:20px;overflow:hidden;border:2px solid var(--card2);background:var(--card)}
+.diff-pill button{padding:8px 18px;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-size:.85rem;cursor:pointer;transition:all .2s}
+.diff-pill button.active{background:var(--accent);color:#fff}
+.implied-row{display:flex;justify-content:center;margin:8px 0}
+.implied-btn2{padding:8px 16px;border-radius:10px;border:2px solid var(--card2);background:var(--card);color:var(--text2);font-family:var(--font);font-size:.85rem;cursor:pointer;transition:all .2s}
+.implied-btn2.active{border-color:var(--accent);background:rgba(129,140,248,.2);color:var(--accent)}
+.implied-btn2.i-correct{border-color:var(--green);background:rgba(52,211,153,.12);color:var(--green)}
+.implied-btn2.i-wrong{border-color:var(--red);background:rgba(248,113,113,.12);color:var(--red)}
+.part-chip.w-first-of-group{border-top-left-radius:10px;border-bottom-left-radius:10px;margin-left:4px}
+.part-chip.w-mid-of-group{border-radius:0;margin-left:-2px;margin-right:-2px;border-left:none}
+.part-chip.w-last-of-group{border-top-right-radius:10px;border-bottom-right-radius:10px;margin-right:4px}
+.part-chip.w-solo-group{border-radius:10px;margin-left:4px;margin-right:4px}
 .part-chip .label{display:block;font-family:var(--font);font-size:.65rem;font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
 
 /* Category buttons */
@@ -175,6 +189,8 @@ body.lim-mode .subtitle{font-size:1.1rem}
 body.lim-mode .sentence-text{font-size:1.7rem;line-height:2}
 body.lim-mode .part-chip{padding:14px 22px;font-size:1.3rem;border-radius:12px}
 body.lim-mode .part-chip .label{font-size:.82rem}
+body.lim-mode .diff-pill button{padding:10px 22px;font-size:1rem}
+body.lim-mode .implied-btn2{padding:10px 20px;font-size:1rem}
 body.lim-mode .cat-btn{padding:12px 18px;font-size:1.05rem;border-radius:10px}
 body.lim-mode .cat-section-header{font-size:.92rem}
 body.lim-mode .cat-tip,.lim-mode .review-tip{font-size:1rem}
@@ -324,7 +340,7 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">🔍</div>
       <div class="mc-title">Analisi Logica</div>
       <div class="mc-desc">Soggetto, predicato e complementi — identifica la funzione di ogni sintagma nella frase</div>
-      <div class="mc-badge">438 frasi · 36 categorie</div>
+      <div class="mc-badge">468 frasi · 37 categorie</div>
     </div>
     <div class="menu-card" onclick="openGrammMenu()">
       <div class="mc-icon">📖</div>
@@ -344,6 +360,13 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
   <div class="topic-grid" id="alwaysTopics"></div>
   <p class="section-label" style="margin-top:16px">Seleziona i complementi:</p>
   <div id="selectTopics"></div>
+  <div class="diff-row">
+    <span>Modalità:</span>
+    <div class="diff-pill">
+      <button class="active" id="diffNorm" onclick="setLogDiff(false)">Normale</button>
+      <button id="diffHard" onclick="setLogDiff(true)">Difficile</button>
+    </div>
+  </div>
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="toggleAllLog()">Seleziona tutti</button>
     <button class="btn btn-primary" id="btnStartLog" onclick="startLogica()">Inizia ▶</button>
@@ -358,8 +381,9 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
   <div class="sentence-box">
     <div class="sentence-text" id="logSentText"></div>
   </div>
-  <p style="text-align:center;color:var(--text2);font-size:.8rem;margin-bottom:6px">Tocca un sintagma, poi assegna la funzione:</p>
+  <p style="text-align:center;color:var(--text2);font-size:.8rem;margin-bottom:6px" id="logInstruction">Tocca un sintagma, poi assegna la funzione:</p>
   <div class="parts-row" id="logPartsRow"></div>
+  <div class="implied-row" id="logImpliedRow" style="display:none"></div>
   <div class="cat-sections" id="logCatGrid"></div>
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="logResetCurrent()">↺ Resetta</button>
@@ -791,6 +815,7 @@ var LOG_CATS=[
 {id:"eta",name:"Compl. di età",always:false,group:"avanzati"},
 {id:"lim",name:"Compl. di limitazione",always:false,group:"avanzati"},
 {id:"van",name:"Compl. di vantaggio",always:false,group:"avanzati"},
+{id:"svan",name:"Compl. di svantaggio",always:false,group:"avanzati"},
 {id:"par2",name:"Compl. di paragone",always:false,group:"avanzati"},
 {id:"con",name:"Compl. concessivo",always:false,group:"avanzati"},
 {id:"abb",name:"Compl. di abbondanza",always:false,group:"avanzati"},
@@ -1334,7 +1359,40 @@ var LOG_SENT=[
 {text:"Nonostante l'età avanzata il nonno cammina per un'ora ogni giorno.",parts:[["Nonostante l'età avanzata","con"],["il nonno","sogg"],["cammina","pv"],["per un'ora","tem_con"],["ogni giorno","tem_det"]],tags:["con","tem_con","tem_det"]},
 {text:"Il museo della città è privo di opere moderne.",parts:[["Il museo","sogg"],["della città","spec"],["è privo","pn"],["di opere moderne","pri"]],tags:["spec","pri"]},
 {text:"La piazza del duomo è piena di turisti in estate.",parts:[["La piazza","sogg"],["del duomo","spec"],["è piena","pn"],["di turisti","abb"],["in estate","tem_det"]],tags:["spec","abb","tem_det"]},
-{text:"I vestiti di lana sono più caldi di quelli di cotone.",parts:[["I vestiti","sogg"],["di lana","mat"],["sono più caldi","pn"],["di quelli di cotone","par2"]],tags:["mat","par2"]}
+{text:"I vestiti di lana sono più caldi di quelli di cotone.",parts:[["I vestiti","sogg"],["di lana","mat"],["sono più caldi","pn"],["di quelli di cotone","par2"]],tags:["mat","par2"]},
+// SVANTAGGIO
+{text:"Il fumo è nocivo per i polmoni.",parts:[["Il fumo","sogg"],["è nocivo","pn"],["per i polmoni","svan"]],tags:["svan"]},
+{text:"La grandine ha provocato danni alle colture.",parts:[["La grandine","sogg"],["ha provocato","pv"],["danni","ogg"],["alle colture","svan"]],tags:["ogg","svan"]},
+{text:"L'inquinamento è dannoso per l'ambiente.",parts:[["L'inquinamento","sogg"],["è dannoso","pn"],["per l'ambiente","svan"]],tags:["svan"]},
+{text:"Il rumore è fastidioso per i vicini.",parts:[["Il rumore","sogg"],["è fastidioso","pn"],["per i vicini","svan"]],tags:["svan"]},
+{text:"La decisione è stata sfavorevole ai lavoratori.",parts:[["La decisione","sogg"],["è stata sfavorevole","pn"],["ai lavoratori","svan"]],tags:["svan"]},
+{text:"La pioggia acida è nociva per le piante.",parts:[["La pioggia acida","sogg"],["è nociva","pn"],["per le piante","svan"]],tags:["svan"]},
+{text:"L'alcol è dannoso per il fegato.",parts:[["L'alcol","sogg"],["è dannoso","pn"],["per il fegato","svan"]],tags:["svan"]},
+{text:"Il traffico è un problema per i residenti.",parts:[["Il traffico","sogg"],["è un problema","pn"],["per i residenti","svan"]],tags:["svan"]},
+{text:"La sentenza è stata contraria all'imputato.",parts:[["La sentenza","sogg"],["è stata contraria","pn"],["all'imputato","svan"]],tags:["svan"]},
+{text:"La legge è sfavorevole alle piccole imprese.",parts:[["La legge","sogg"],["è sfavorevole","pn"],["alle piccole imprese","svan"]],tags:["svan"]},
+// NUOVE FRASI MISTE
+{text:"Il papà compra il giornale all'edicola ogni mattina.",parts:[["Il papà","sogg"],["compra","pv"],["il giornale","ogg"],["all'edicola","sta"],["ogni mattina","tem_det"]],tags:["ogg","sta","tem_det"]},
+{text:"La bici è stata rubata dal cortile durante la notte.",parts:[["La bici","sogg"],["è stata rubata","pv"],["dal cortile","moto_da"],["durante la notte","tem_det"]],tags:["moto_da","tem_det"]},
+{text:"Il sindaco ha inaugurato la nuova piazza del quartiere.",parts:[["Il sindaco","sogg"],["ha inaugurato","pv"],["la nuova piazza","ogg"],["del quartiere","spec"]],tags:["ogg","spec"]},
+{text:"Lucia scrive a macchina con grande velocità.",parts:[["Lucia","sogg"],["scrive","pv"],["a macchina","mez"],["con grande velocità","mod"]],tags:["mez","mod"]},
+{text:"I bambini giocano nel cortile della scuola durante l'intervallo.",parts:[["I bambini","sogg"],["giocano","pv"],["nel cortile","sta"],["della scuola","spec"],["durante l'intervallo","tem_det"]],tags:["sta","spec","tem_det"]},
+{text:"Per il caldo eccessivo le lezioni sono state sospese.",parts:[["Per il caldo eccessivo","cau"],["le lezioni","sogg"],["sono state sospese","pv"]],tags:["cau"]},
+{text:"Il treno delle otto è partito dalla stazione con dieci minuti di ritardo.",parts:[["Il treno delle otto","sogg"],["è partito","pv"],["dalla stazione","moto_da"],["con dieci minuti di ritardo","mod"]],tags:["moto_da","mod"]},
+{text:"Il dottore visita i pazienti nello studio ogni pomeriggio.",parts:[["Il dottore","sogg"],["visita","pv"],["i pazienti","ogg"],["nello studio","sta"],["ogni pomeriggio","tem_det"]],tags:["ogg","sta","tem_det"]},
+{text:"Gli alpinisti hanno raggiunto la vetta con grande fatica.",parts:[["Gli alpinisti","sogg"],["hanno raggiunto","pv"],["la vetta","ogg"],["con grande fatica","mod"]],tags:["ogg","mod"]},
+{text:"In biblioteca gli studenti preparano l'esame di storia.",parts:[["In biblioteca","sta"],["gli studenti","sogg"],["preparano","pv"],["l'esame","ogg"],["di storia","arg"]],tags:["sta","ogg","arg"]},
+// NUOVE NON LINEARI
+{text:"Alla nonna è stata regalata una collana d'oro per Natale.",parts:[["Alla nonna","ter"],["è stata regalata","pv"],["una collana","sogg"],["d'oro","mat"],["per Natale","cau"]],tags:["ter","mat","cau"]},
+{text:"Di questo problema si occuperà il direttore.",parts:[["Di questo problema","arg"],["si occuperà","pv"],["il direttore","sogg"]],tags:["arg"]},
+{text:"Ci mancano le parole per esprimere la gratitudine.",parts:[["Ci","ter"],["mancano","pv"],["le parole","sogg"],["per esprimere la gratitudine","fin"]],tags:["ter","fin"]},
+{text:"Dal campanile si sente il suono delle campane.",parts:[["Dal campanile","moto_da"],["si sente","pv"],["il suono","sogg"],["delle campane","spec"]],tags:["moto_da","spec"]},
+{text:"A tutti i presenti è stata offerta una bevanda calda.",parts:[["A tutti i presenti","ter"],["è stata offerta","pv"],["una bevanda calda","sogg"]],tags:["ter"]},
+{text:"Mi hanno assegnato un posto vicino alla finestra.",parts:[["(Essi)","sogg"],["Mi","ter"],["hanno assegnato","pv"],["un posto","ogg"],["vicino alla finestra","sta"]],tags:["ter","ogg","sta"]},
+{text:"Lungo la costa si estendono spiagge di sabbia finissima.",parts:[["Lungo la costa","sta"],["si estendono","pv"],["spiagge","sogg"],["di sabbia finissima","mat"]],tags:["sta","mat"]},
+{text:"Alle otto in punto il direttore apre l'assemblea.",parts:[["Alle otto in punto","tem_det"],["il direttore","sogg"],["apre","pv"],["l'assemblea","ogg"]],tags:["tem_det","ogg"]},
+{text:"Su questo punto concordano tutti gli esperti.",parts:[["Su questo punto","arg"],["concordano","pv"],["tutti gli esperti","sogg"]],tags:["arg"]},
+{text:"Per la vittoria della squadra i tifosi festeggiano in piazza.",parts:[["Per la vittoria","cau"],["della squadra","spec"],["i tifosi","sogg"],["festeggiano","pv"],["in piazza","sta"]],tags:["cau","spec","sta"]}
 ];
 
 // ============================================================
@@ -1746,14 +1804,21 @@ ori:"Da dove si proviene (nascita, discendenza). Risponde a: da dove? da chi?",
 all:"Da dove ci si allontana o separa. Risponde a: da dove? da chi?",
 eta:"L'età di qualcuno o qualcosa. Risponde a: di quanti anni? di che età?",
 lim:"In quale ambito vale l'affermazione. Risponde a: rispetto a che cosa? in che ambito?",
-van:"A vantaggio o svantaggio di chi. Risponde a: a favore di chi? per chi?",
+van:"A vantaggio di chi. Risponde a: a favore di chi? per chi? nell'interesse di chi?",
+svan:"A svantaggio o danno di chi. Risponde a: contro chi? a danno di chi?",
 par2:"Il secondo termine di paragone. Risponde a: rispetto a chi? più di che cosa?",
 con:"Nonostante un ostacolo, l'azione avviene. Risponde a: nonostante che cosa?",
 abb:"Di cosa c'è abbondanza. Risponde a: pieno di che cosa?",
 pri:"Di cosa c'è mancanza. Risponde a: privo di che cosa?"
 };
-var LS={questions:[],qi:0,score:0,results:[],selectedPart:null,assignments:{},activeCats:[],replayMode:false};
+var LS={questions:[],qi:0,score:0,results:[],selectedPart:null,assignments:{},activeCats:[],replayMode:false,hardMode:false,words:[],wordGroups:[],currentSel:[],impliedSubject:false,wordMap:null};
 
+var logDifficultyHard=false;
+function setLogDiff(hard){
+  logDifficultyHard=hard;
+  document.getElementById('diffNorm').className=hard?'':'active';
+  document.getElementById('diffHard').className=hard?'active':'';
+}
 function openLogica(){show('scrLogHome');buildLogTopics()}
 function buildLogTopics(){
   var ah=document.getElementById('alwaysTopics');
@@ -1798,7 +1863,7 @@ function startLogica(){
   LOG_SENT.forEach(function(s){var ok=true;s.tags.forEach(function(t){if(topics.indexOf(t)===-1)ok=false});if(ok)pool.push(s)});
   if(pool.length<QXL){alert('Non ci sono abbastanza frasi. Seleziona più argomenti.');return}
   LS.questions=shuffle(pool.slice()).slice(0,QXL);
-  LS.qi=0;LS.score=0;LS.results=[];LS.replayMode=false;LOG_FLAGS=[];
+  LS.qi=0;LS.score=0;LS.results=[];LS.replayMode=false;LS.hardMode=logDifficultyHard;LOG_FLAGS=[];
   show('scrLogGame');logRenderQ();
 }
 function logReplayErrors(){
@@ -1807,19 +1872,75 @@ function logReplayErrors(){
   LS.questions=shuffle(errs);LS.qi=0;LS.score=0;LS.results=[];LS.replayMode=true;
   show('scrLogGame');logRenderQ();
 }
+function buildWordMap(text,parts){
+  var words=text.split(/\s+/);
+  var map=[];for(var i=0;i<words.length;i++)map.push(-1);
+  var impliedParts=[];
+  var taken=[];for(var i=0;i<words.length;i++)taken.push(false);
+  for(var pi=0;pi<parts.length;pi++){
+    var pt=parts[pi][0];
+    if(/^\(/.test(pt)){impliedParts.push(pi);continue}
+    var pw=pt.split(/\s+/);
+    var found=false;
+    for(var s=0;s<=words.length-pw.length;s++){
+      if(taken[s])continue;
+      var ok=true;
+      for(var j=0;j<pw.length;j++){
+        if(taken[s+j]){ok=false;break}
+        var w=words[s+j].replace(/[.,!?;:'"»«…—–()]/g,'').toLowerCase();
+        var p=pw[j].replace(/[.,!?;:'"»«…—–()]/g,'').toLowerCase();
+        if(w!==p){ok=false;break}
+      }
+      if(ok){for(var j=0;j<pw.length;j++){map[s+j]=pi;taken[s+j]=true}found=true;break}
+    }
+  }
+  return{map:map,impliedParts:impliedParts,words:words};
+}
 function logRenderQ(){
   var q=LS.questions[LS.qi],total=LS.questions.length;
   document.getElementById('logProgText').textContent=(LS.qi+1)+' / '+total;
   document.getElementById('logProgFill').style.width=((LS.qi+1)/total*100)+'%';
   document.getElementById('logSentText').textContent=q.text;
+  // Update instruction
+  var instrEl=document.getElementById('logInstruction');
+  if(LS.hardMode){instrEl.textContent='Seleziona le parole per formare i sintagmi, poi assegna la funzione:'}
+  else{instrEl.textContent='Tocca un sintagma, poi assegna la funzione:'}
+  // Reset state
   LS.selectedPart=null;LS.assignments={};
+  LS.currentSel=[];LS.wordGroups=[];LS.impliedSubject=false;
   var pr=document.getElementById('logPartsRow');pr.innerHTML='';
-  q.parts.forEach(function(p,i){
-    var ch=document.createElement('div');ch.className='part-chip';ch.textContent=p[0];ch.dataset.idx=i;
-    ch.onclick=function(){logSelectPart(i)};pr.appendChild(ch);
-  });
+  var ir=document.getElementById('logImpliedRow');ir.innerHTML='';ir.style.display='none';
+  if(LS.hardMode){
+    // HARD MODE: show individual words
+    LS.wordMap=buildWordMap(q.text,q.parts);
+    LS.words=LS.wordMap.words;
+    LS.words.forEach(function(w,i){
+      var ch=document.createElement('div');ch.className='part-chip';ch.textContent=w;ch.dataset.idx=i;
+      ch.onclick=function(){logSelectWord(i)};pr.appendChild(ch);
+    });
+    // Show implied subject button if needed
+    var hasImplied=q.parts.some(function(p){return /^\(/.test(p[0])});
+    if(hasImplied){
+      ir.style.display='flex';
+      var ib=document.createElement('button');ib.className='implied-btn2';ib.id='btnImplied';
+      ib.textContent='\u{1f464} Soggetto sottinteso';
+      ib.onclick=function(){
+        ib.classList.toggle('active');
+        LS.impliedSubject=!LS.impliedSubject;
+        logHardCheckReady();
+      };
+      ir.appendChild(ib);
+    }
+  } else {
+    // NORMAL MODE: show pre-split parts
+    q.parts.forEach(function(p,i){
+      var ch=document.createElement('div');ch.className='part-chip';ch.textContent=p[0];ch.dataset.idx=i;
+      ch.onclick=function(){logSelectPart(i)};pr.appendChild(ch);
+    });
+  }
+  // Build category grid (same for both modes)
   var cg=document.getElementById('logCatGrid');cg.innerHTML='';
-  var SEC_META={base:{emoji:'🏛',label:'Fondamentali'},diretti:{emoji:'🎯',label:'Diretti e predicativi'},indiretti:{emoji:'🔗',label:'Indiretti base'},avanzati:{emoji:'⭐',label:'Avanzati'}};
+  var SEC_META={base:{emoji:'\u{1f3db}\ufe0f',label:'Fondamentali'},diretti:{emoji:'\u{1f3af}',label:'Diretti e predicativi'},indiretti:{emoji:'\u{1f517}',label:'Indiretti base'},avanzati:{emoji:'\u2b50',label:'Avanzati'}};
   var groups={};var groupOrder=['base','diretti','indiretti','avanzati'];
   LS.activeCats.forEach(function(c){if(!groups[c.group])groups[c.group]=[];groups[c.group].push(c)});
   groupOrder.forEach(function(gid){
@@ -1831,15 +1952,15 @@ function logRenderQ(){
     var grid=document.createElement('div');grid.className='cat-grid';
     groups[gid].forEach(function(c){
       var b=document.createElement('button');b.className='cat-btn cat-'+c.group;b.textContent=c.name;b.dataset.id=c.id;
-      b.onclick=function(){logAssignCat(c.id,c.name)};grid.appendChild(b);
+      b.onclick=function(){if(LS.hardMode)logAssignWordGroup(c.id,c.name);else logAssignCat(c.id,c.name)};
+      grid.appendChild(b);
     });
     sec.appendChild(grid);cg.appendChild(sec);
   });
   document.getElementById('btnLogCheck').disabled=true;
-  // Reset flag button state for this question
   var fb=document.getElementById('btnLogFlag');
-  if(LOG_FLAGS.some(function(f){return f.text===q.text})){fb.classList.add('flagged');fb.textContent='🚩 Segnalata'}
-  else{fb.classList.remove('flagged');fb.textContent='🚩'}
+  if(LOG_FLAGS.some(function(f){return f.text===q.text})){fb.classList.add('flagged');fb.textContent='\u{1f6a9} Segnalata'}
+  else{fb.classList.remove('flagged');fb.textContent='\u{1f6a9}'}
 }
 function logSelectPart(idx){
   var chips=document.querySelectorAll('#logPartsRow .part-chip');
@@ -1861,12 +1982,205 @@ function logAssignCat(catId,catName){
 }
 function logResetCurrent(){
   LS.selectedPart=null;LS.assignments={};
+  LS.currentSel=[];LS.wordGroups=[];LS.impliedSubject=false;
   document.querySelectorAll('#logPartsRow .part-chip').forEach(function(c){
-    c.classList.remove('selected','assigned','wrong');var l=c.querySelector('.label');if(l)l.remove();
+    c.classList.remove('selected','assigned','wrong','w-first-of-group','w-mid-of-group','w-last-of-group','w-solo-group');
+    c.style.cursor='pointer';
+    var l=c.querySelector('.label');if(l)l.remove();
+    var tips=c.querySelectorAll('.cat-tip');tips.forEach(function(t){t.remove()});
   });
+  // Re-enable word click handlers
+  if(LS.hardMode){
+    document.querySelectorAll('#logPartsRow .part-chip').forEach(function(c,i){
+      c.onclick=function(){logSelectWord(i)};
+    });
+    var ib=document.getElementById('btnImplied');
+    if(ib){ib.classList.remove('active','i-correct','i-wrong');ib.style.cursor='pointer';
+      ib.onclick=function(){ib.classList.toggle('active');LS.impliedSubject=!LS.impliedSubject;logHardCheckReady()}}
+  }
   document.getElementById('btnLogCheck').disabled=true;
 }
+// ============================================================
+//  HARD MODE — word selection, assignment, check
+// ============================================================
+function logSelectWord(idx){
+  var chips=document.querySelectorAll('#logPartsRow .part-chip');
+  if(chips[idx].classList.contains('assigned'))return;
+  var selIdx=LS.currentSel.indexOf(idx);
+  if(selIdx!==-1){
+    // Deselect
+    LS.currentSel.splice(selIdx,1);
+    chips[idx].classList.remove('selected');
+    return;
+  }
+  // Check consecutive: selection must be a contiguous range
+  if(LS.currentSel.length>0){
+    var mn=Math.min.apply(null,LS.currentSel);
+    var mx=Math.max.apply(null,LS.currentSel);
+    if(idx===mn-1||idx===mx+1){
+      // Adjacent: extend
+      LS.currentSel.push(idx);
+      chips[idx].classList.add('selected');
+    } else {
+      // Not adjacent: clear and start new
+      LS.currentSel.forEach(function(si){chips[si].classList.remove('selected')});
+      LS.currentSel=[idx];
+      chips[idx].classList.add('selected');
+    }
+  } else {
+    LS.currentSel=[idx];
+    chips[idx].classList.add('selected');
+  }
+}
+function logAssignWordGroup(catId,catName){
+  if(LS.currentSel.length===0)return;
+  var sorted=LS.currentSel.slice().sort(function(a,b){return a-b});
+  // Check all consecutive
+  for(var i=1;i<sorted.length;i++){
+    if(sorted[i]!==sorted[i-1]+1){showFeedback('⚠️','Le parole selezionate devono essere consecutive');return}
+  }
+  // Check none already assigned
+  var chips=document.querySelectorAll('#logPartsRow .part-chip');
+  for(var i=0;i<sorted.length;i++){
+    if(chips[sorted[i]].classList.contains('assigned')){return}
+  }
+  var gIdx=LS.wordGroups.length;
+  LS.wordGroups.push({indices:sorted,catId:catId,catName:catName});
+  // Update chips visually
+  sorted.forEach(function(wi,pos){
+    chips[wi].classList.remove('selected');
+    chips[wi].classList.add('assigned');
+    chips[wi].onclick=null;chips[wi].style.cursor='default';
+    // Visual grouping
+    if(sorted.length===1){chips[wi].classList.add('w-solo-group')}
+    else if(pos===0){chips[wi].classList.add('w-first-of-group')}
+    else if(pos===sorted.length-1){chips[wi].classList.add('w-last-of-group')}
+    else{chips[wi].classList.add('w-mid-of-group')}
+  });
+  // Add label on last word
+  var lastChip=chips[sorted[sorted.length-1]];
+  var lbl=document.createElement('span');lbl.className='label';lbl.textContent=catName;
+  lastChip.appendChild(lbl);
+  LS.currentSel=[];
+  logHardCheckReady();
+}
+function logHardCheckReady(){
+  // All non-implied words must be assigned
+  var chips=document.querySelectorAll('#logPartsRow .part-chip');
+  var allDone=true;
+  for(var i=0;i<chips.length;i++){
+    if(!chips[i].classList.contains('assigned'))allDone=false;
+  }
+  document.getElementById('btnLogCheck').disabled=!allDone;
+}
+function logHardCheckAnswer(){
+  var q=LS.questions[LS.qi];
+  var wm=LS.wordMap;
+  var allCorrect=true;
+  var details=[];
+  // Build expected: for each part index, {indices, cat, text, implied}
+  var expected={};
+  wm.map.forEach(function(pi,wi){
+    if(pi===-1)return;
+    if(!expected[pi])expected[pi]={indices:[],cat:q.parts[pi][1],text:q.parts[pi][0],implied:false};
+    expected[pi].indices.push(wi);
+  });
+  wm.impliedParts.forEach(function(pi){
+    expected[pi]={indices:[],cat:q.parts[pi][1],text:q.parts[pi][0],implied:true};
+  });
+  // Build student answer map: wordCat[i] = {catId, groupIdx}
+  var studentCat=[];
+  for(var i=0;i<wm.words.length;i++)studentCat.push(null);
+  LS.wordGroups.forEach(function(g,gi){
+    g.indices.forEach(function(wi){studentCat[wi]={catId:g.catId,catName:g.catName,group:gi}});
+  });
+  // Check each expected part
+  var chips=document.querySelectorAll('#logPartsRow .part-chip');
+  Object.keys(expected).forEach(function(piStr){
+    var exp=expected[piStr];
+    var correctCatName='';
+    LS.activeCats.forEach(function(c){if(c.id===exp.cat)correctCatName=c.name});
+    if(exp.implied){
+      // Check implied subject
+      var ok=LS.impliedSubject;
+      if(!ok)allCorrect=false;
+      details.push({text:exp.text,correct:correctCatName,given:ok?'Sogg. sottinteso':'—',ok:ok,implied:true});
+      return;
+    }
+    // Check grouping and category
+    var studentGroupsForPart={};
+    exp.indices.forEach(function(wi){
+      var sc=studentCat[wi];
+      if(!sc){allCorrect=false;return}
+      studentGroupsForPart[sc.group]=sc;
+    });
+    var groupKeys=Object.keys(studentGroupsForPart);
+    // All words of this part should be in the same student group
+    var sameGroup=groupKeys.length===1;
+    var rightCat=sameGroup&&studentGroupsForPart[groupKeys[0]].catId===exp.cat;
+    // Also check that the student group doesn't include extra words
+    if(sameGroup){
+      var sg=LS.wordGroups[parseInt(groupKeys[0])];
+      if(sg.indices.length!==exp.indices.length){sameGroup=false;rightCat=false}
+    }
+    var isOk=sameGroup&&rightCat;
+    if(!isOk){
+      allCorrect=false;
+      exp.indices.forEach(function(wi){chips[wi].classList.add('wrong');chips[wi].classList.remove('assigned')});
+    }
+    var givenName='—';
+    if(groupKeys.length>=1)givenName=studentGroupsForPart[groupKeys[0]].catName;
+    if(!sameGroup)givenName+=' (raggruppamento errato)';
+    details.push({text:exp.text,correct:correctCatName,given:givenName,ok:isOk});
+  });
+  // Check implied subject button: false positive
+  if(LS.impliedSubject&&wm.impliedParts.length===0){
+    allCorrect=false;
+    details.push({text:'Sogg. sottinteso',correct:'Non presente',given:'Selezionato',ok:false,implied:true});
+  }
+  // Update implied button visual
+  var ib=document.getElementById('btnImplied');
+  if(ib){
+    var impliedExpected=wm.impliedParts.length>0;
+    if(LS.impliedSubject===impliedExpected)ib.classList.add('i-correct');
+    else{ib.classList.add('i-wrong');ib.classList.remove('active')}
+  }
+  // Show correct answers on wrong chips
+  if(!allCorrect){
+    Object.keys(expected).forEach(function(piStr){
+      var exp=expected[piStr];
+      if(exp.implied)return;
+      var correctCatName='';
+      LS.activeCats.forEach(function(c){if(c.id===exp.cat)correctCatName=c.name});
+      exp.indices.forEach(function(wi){
+        if(chips[wi].classList.contains('wrong')){
+          var lbl=chips[wi].querySelector('.label');
+          if(!lbl){lbl=document.createElement('span');lbl.className='label';chips[wi].appendChild(lbl)}
+          lbl.textContent='✗ '+correctCatName;lbl.style.color='var(--red)';
+          var help=CAT_HELP[exp.cat];
+          if(help){var tip=document.createElement('div');tip.className='cat-tip';tip.textContent=help;chips[wi].appendChild(tip)}
+        }
+      });
+    });
+  }
+  if(allCorrect)LS.score++;
+  LS.results.push({sentence:q,allCorrect:allCorrect,details:details});
+  showFeedback(allCorrect?'✅':'❌',allCorrect?'Corretto!':'Controlla le correzioni');
+  chips.forEach(function(c){c.onclick=null;c.style.cursor='default'});
+  document.querySelectorAll('#logCatGrid .cat-btn').forEach(function(b){b.disabled=true});
+  document.getElementById('btnLogCheck').disabled=true;
+  if(ib){ib.onclick=null;ib.style.cursor='default'}
+  var delay=allCorrect?1200:getErrDelay();
+  if(delay===0&&!allCorrect){
+    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
+    nb.onclick=function(){nb.remove();LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()};
+    document.getElementById('logCatGrid').parentNode.appendChild(nb);
+  } else {
+    setTimeout(function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()},delay);
+  }
+}
 function logCheckAnswer(){
+  if(LS.hardMode){logHardCheckAnswer();return}
   var q=LS.questions[LS.qi],allCorrect=true,details=[];
   var chips=document.querySelectorAll('#logPartsRow .part-chip');
   q.parts.forEach(function(p,i){
