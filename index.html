@@ -340,7 +340,7 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">🔍</div>
       <div class="mc-title">Analisi Logica</div>
       <div class="mc-desc">Soggetto, predicato e complementi — identifica la funzione di ogni sintagma nella frase</div>
-      <div class="mc-badge">468 frasi · 37 categorie</div>
+      <div class="mc-badge">518 frasi · 37 categorie</div>
     </div>
     <div class="menu-card" onclick="openGrammMenu()">
       <div class="mc-icon">📖</div>
@@ -1392,7 +1392,58 @@ var LOG_SENT=[
 {text:"Lungo la costa si estendono spiagge di sabbia finissima.",parts:[["Lungo la costa","sta"],["si estendono","pv"],["spiagge","sogg"],["di sabbia finissima","mat"]],tags:["sta","mat"]},
 {text:"Alle otto in punto il direttore apre l'assemblea.",parts:[["Alle otto in punto","tem_det"],["il direttore","sogg"],["apre","pv"],["l'assemblea","ogg"]],tags:["tem_det","ogg"]},
 {text:"Su questo punto concordano tutti gli esperti.",parts:[["Su questo punto","arg"],["concordano","pv"],["tutti gli esperti","sogg"]],tags:["arg"]},
-{text:"Per la vittoria della squadra i tifosi festeggiano in piazza.",parts:[["Per la vittoria","cau"],["della squadra","spec"],["i tifosi","sogg"],["festeggiano","pv"],["in piazza","sta"]],tags:["cau","spec","sta"]}
+{text:"Per la vittoria della squadra i tifosi festeggiano in piazza.",parts:[["Per la vittoria","cau"],["della squadra","spec"],["i tifosi","sogg"],["festeggiano","pv"],["in piazza","sta"]],tags:["cau","spec","sta"]},
+// NUOVE FRASI — complementi multipli e strutture non lineari
+{text:"Dalla finestra della cucina si vede il campanile del duomo.",parts:[["Dalla finestra","sta"],["della cucina","spec"],["si vede","pv"],["il campanile","sogg"],["del duomo","spec"]],tags:["sta","spec"]},
+{text:"Al fratello maggiore è toccato un compito difficile.",parts:[["Al fratello maggiore","ter"],["è toccato","pv"],["un compito difficile","sogg"]],tags:["ter"]},
+{text:"Con il pennello l'artista dipinge paesaggi di montagna.",parts:[["Con il pennello","mez"],["l'artista","sogg"],["dipinge","pv"],["paesaggi","ogg"],["di montagna","spec"]],tags:["mez","ogg","spec"]},
+{text:"Per il compleanno di Sara abbiamo preparato una torta al cioccolato.",parts:[["Per il compleanno","cau"],["di Sara","den"],["(noi)","sogg"],["abbiamo preparato","pv"],["una torta","ogg"],["al cioccolato","mat"]],tags:["cau","den","ogg","mat"]},
+{text:"Tra i candidati è stato scelto il più giovane.",parts:[["Tra i candidati","par"],["è stato scelto","pv"],["il più giovane","sogg"]],tags:["par"]},
+{text:"Senza alcun preavviso il direttore ha annullato la riunione.",parts:[["Senza alcun preavviso","mod"],["il direttore","sogg"],["ha annullato","pv"],["la riunione","ogg"]],tags:["mod","ogg"]},
+{text:"Ai ragazzi della seconda il professore ha spiegato le equazioni con pazienza.",parts:[["Ai ragazzi","ter"],["della seconda","spec"],["il professore","sogg"],["ha spiegato","pv"],["le equazioni","ogg"],["con pazienza","mod"]],tags:["ter","spec","ogg","mod"]},
+{text:"In cima alla collina sorge un antico castello di pietra.",parts:[["In cima alla collina","sta"],["sorge","pv"],["un antico castello","sogg"],["di pietra","mat"]],tags:["sta","mat"]},
+{text:"Per mancanza di prove l'imputato è stato assolto dal tribunale.",parts:[["Per mancanza di prove","cau"],["l'imputato","sogg"],["è stato assolto","pv"],["dal tribunale","age"]],tags:["cau","age"]},
+{text:"Ci hanno comunicato la notizia per telefono stamattina.",parts:[["(Essi)","sogg"],["Ci","ter"],["hanno comunicato","pv"],["la notizia","ogg"],["per telefono","mez"],["stamattina","tem_det"]],tags:["ter","ogg","mez","tem_det"]},
+{text:"Verso sera dal porto partono i traghetti per le isole.",parts:[["Verso sera","tem_det"],["dal porto","moto_da"],["partono","pv"],["i traghetti","sogg"],["per le isole","moto_a"]],tags:["tem_det","moto_da","moto_a"]},
+{text:"A causa del maltempo la partita è stata rinviata a sabato.",parts:[["A causa del maltempo","cau"],["la partita","sogg"],["è stata rinviata","pv"],["a sabato","tem_det"]],tags:["cau","tem_det"]},
+{text:"Gli è stata consegnata una medaglia d'oro per il coraggio.",parts:[["Gli","ter"],["è stata consegnata","pv"],["una medaglia","sogg"],["d'oro","mat"],["per il coraggio","cau"]],tags:["ter","mat","cau"]},
+{text:"Di notte attraverso i boschi camminano i cervi in silenzio.",parts:[["Di notte","tem_det"],["attraverso i boschi","moto_per"],["camminano","pv"],["i cervi","sogg"],["in silenzio","mod"]],tags:["tem_det","moto_per","mod"]},
+{text:"Con grande entusiasmo i volontari hanno ripulito la spiaggia dai rifiuti.",parts:[["Con grande entusiasmo","mod"],["i volontari","sogg"],["hanno ripulito","pv"],["la spiaggia","ogg"],["dai rifiuti","all"]],tags:["mod","ogg","all"]},
+{text:"Rispetto alla matematica la storia mi sembra più interessante.",parts:[["Rispetto alla matematica","par2"],["la storia","sogg"],["mi","ter"],["sembra","pv"],["più interessante","pred_sogg"]],tags:["par2","ter","pred_sogg"]},
+{text:"Per lo studio della grammatica servono costanza e attenzione.",parts:[["Per lo studio","fin"],["della grammatica","arg"],["servono","pv"],["costanza e attenzione","sogg"]],tags:["fin","arg"]},
+{text:"Dopo la lezione di italiano gli alunni vanno in palestra con il professore.",parts:[["Dopo la lezione","tem_det"],["di italiano","arg"],["gli alunni","sogg"],["vanno","pv"],["in palestra","moto_a"],["con il professore","comp"]],tags:["tem_det","arg","moto_a","comp"]},
+{text:"All'uscita della scuola i genitori attendono i figli sotto la pioggia.",parts:[["All'uscita","sta"],["della scuola","spec"],["i genitori","sogg"],["attendono","pv"],["i figli","ogg"],["sotto la pioggia","mod"]],tags:["sta","spec","ogg","mod"]},
+{text:"Ne abbiamo parlato con il preside per un'ora.",parts:[["(Noi)","sogg"],["Ne","arg"],["abbiamo parlato","pv"],["con il preside","comp"],["per un'ora","tem_con"]],tags:["arg","comp","tem_con"]},
+{text:"Da quel momento in poi la vita gli è cambiata completamente.",parts:[["Da quel momento in poi","tem_det"],["la vita","sogg"],["gli","ter"],["è cambiata","pv"],["completamente","mod"]],tags:["tem_det","ter","mod"]},
+{text:"Il romanzo di Manzoni è considerato un capolavoro della letteratura italiana.",parts:[["Il romanzo","sogg"],["di Manzoni","den"],["è considerato","pv"],["un capolavoro","pred_sogg"],["della letteratura italiana","spec"]],tags:["den","pred_sogg","spec"]},
+{text:"Per conto dell'azienda il rappresentante ha firmato il contratto.",parts:[["Per conto dell'azienda","van"],["il rappresentante","sogg"],["ha firmato","pv"],["il contratto","ogg"]],tags:["van","ogg"]},
+{text:"La scelta è stata dannosa per l'economia della regione.",parts:[["La scelta","sogg"],["è stata dannosa","pn"],["per l'economia","svan"],["della regione","spec"]],tags:["svan","spec"]},
+{text:"In assenza del direttore le decisioni sono prese dal vicario.",parts:[["In assenza del direttore","con"],["le decisioni","sogg"],["sono prese","pv"],["dal vicario","age"]],tags:["con","age"]},
+{text:"Dalla terrazza del quinto piano si ammira tutta la città.",parts:[["Dalla terrazza","sta"],["del quinto piano","spec"],["si ammira","pv"],["tutta la città","ogg"]],tags:["sta","spec","ogg"]},
+{text:"Il ragazzo di origini siciliane ha vinto la gara di corsa.",parts:[["Il ragazzo","sogg"],["di origini siciliane","ori"],["ha vinto","pv"],["la gara","ogg"],["di corsa","arg"]],tags:["ori","ogg","arg"]},
+{text:"Ce l'hanno portato a casa con un furgone ieri sera.",parts:[["(Essi)","sogg"],["Ce","ter"],["l'","ogg"],["hanno portato","pv"],["a casa","moto_a"],["con un furgone","mez"],["ieri sera","tem_det"]],tags:["ter","ogg","moto_a","mez","tem_det"]},
+{text:"Il provvedimento è nocivo per i commercianti del centro.",parts:[["Il provvedimento","sogg"],["è nocivo","pn"],["per i commercianti","svan"],["del centro","spec"]],tags:["svan","spec"]},
+{text:"Su proposta del sindaco la giunta ha approvato il nuovo regolamento.",parts:[["Su proposta del sindaco","cau"],["la giunta","sogg"],["ha approvato","pv"],["il nuovo regolamento","ogg"]],tags:["cau","ogg"]},
+{text:"A causa della nebbia lungo l'autostrada si viaggia a passo d'uomo.",parts:[["A causa della nebbia","cau"],["lungo l'autostrada","moto_per"],["si viaggia","pv"],["a passo d'uomo","mod"]],tags:["cau","moto_per","mod"]},
+{text:"Nonostante la stanchezza i soldati hanno marciato per ore sotto il sole.",parts:[["Nonostante la stanchezza","con"],["i soldati","sogg"],["hanno marciato","pv"],["per ore","tem_con"],["sotto il sole","mod"]],tags:["con","tem_con","mod"]},
+{text:"Dal nonno paterno i nipoti hanno ereditato la casa al mare.",parts:[["Dal nonno paterno","ori"],["i nipoti","sogg"],["hanno ereditato","pv"],["la casa","ogg"],["al mare","sta"]],tags:["ori","ogg","sta"]},
+{text:"La città di Firenze è ricca di monumenti rinascimentali.",parts:[["La città","sogg"],["di Firenze","den"],["è ricca","pn"],["di monumenti rinascimentali","abb"]],tags:["den","abb"]},
+{text:"In quanto a generosità Marco supera tutti gli amici.",parts:[["In quanto a generosità","lim"],["Marco","sogg"],["supera","pv"],["tutti gli amici","ogg"]],tags:["lim","ogg"]},
+{text:"Per difetto di comunicazione l'ordine è arrivato in ritardo al magazzino.",parts:[["Per difetto di comunicazione","cau"],["l'ordine","sogg"],["è arrivato","pv"],["in ritardo","mod"],["al magazzino","moto_a"]],tags:["cau","mod","moto_a"]},
+{text:"Mi è stato riferito il messaggio dal collega durante la pausa.",parts:[["Mi","ter"],["è stato riferito","pv"],["il messaggio","sogg"],["dal collega","age"],["durante la pausa","tem_det"]],tags:["ter","age","tem_det"]},
+{text:"Con la collaborazione di tutti il progetto è stato completato in tempo.",parts:[["Con la collaborazione","mod"],["di tutti","spec"],["il progetto","sogg"],["è stato completato","pv"],["in tempo","mod"]],tags:["mod","spec"]},
+{text:"Lontano dalla città la campagna offre pace e silenzio agli abitanti.",parts:[["Lontano dalla città","all"],["la campagna","sogg"],["offre","pv"],["pace e silenzio","ogg"],["agli abitanti","ter"]],tags:["all","ogg","ter"]},
+{text:"Il libro sulla storia dell'arte è stato scritto da un esperto di fama mondiale.",parts:[["Il libro","sogg"],["sulla storia dell'arte","arg"],["è stato scritto","pv"],["da un esperto","age"],["di fama mondiale","qual"]],tags:["arg","age","qual"]},
+{text:"A undici anni mio fratello sa già suonare la chitarra con abilità.",parts:[["A undici anni","eta"],["mio fratello","sogg"],["sa già suonare","pv"],["la chitarra","ogg"],["con abilità","mod"]],tags:["eta","ogg","mod"]},
+{text:"Oltre la siepe del giardino si intravede il tetto della chiesa.",parts:[["Oltre la siepe","sta"],["del giardino","spec"],["si intravede","pv"],["il tetto","sogg"],["della chiesa","spec"]],tags:["sta","spec"]},
+{text:"Gli studenti si sono separati dai compagni alla fine della gita.",parts:[["Gli studenti","sogg"],["si sono separati","pv"],["dai compagni","all"],["alla fine della gita","tem_det"]],tags:["all","tem_det"]},
+{text:"Per il benessere degli animali l'associazione raccoglie fondi con eventi benefici.",parts:[["Per il benessere","van"],["degli animali","spec"],["l'associazione","sogg"],["raccoglie","pv"],["fondi","ogg"],["con eventi benefici","mez"]],tags:["van","spec","ogg","mez"]},
+{text:"Un uomo di circa quarant'anni ci ha indicato la strada per la stazione.",parts:[["Un uomo","sogg"],["di circa quarant'anni","eta"],["ci","ter"],["ha indicato","pv"],["la strada","ogg"],["per la stazione","moto_a"]],tags:["eta","ter","ogg","moto_a"]},
+{text:"Te lo ripeto per l'ultima volta con tutta la sincerità.",parts:[["(Io)","sogg"],["Te","ter"],["lo","ogg"],["ripeto","pv"],["per l'ultima volta","tem_det"],["con tutta la sincerità","mod"]],tags:["ter","ogg","tem_det","mod"]},
+{text:"Secondo gli esperti il cambiamento climatico è sfavorevole all'agricoltura mediterranea.",parts:[["Secondo gli esperti","lim"],["il cambiamento climatico","sogg"],["è sfavorevole","pn"],["all'agricoltura mediterranea","svan"]],tags:["lim","svan"]},
+{text:"La nonna mi ha raccontato la storia della sua infanzia in campagna.",parts:[["La nonna","sogg"],["mi","ter"],["ha raccontato","pv"],["la storia","ogg"],["della sua infanzia","arg"],["in campagna","sta"]],tags:["ter","ogg","arg","sta"]},
+{text:"Sulla questione ambientale i due partiti sono in disaccordo da mesi.",parts:[["Sulla questione ambientale","arg"],["i due partiti","sogg"],["sono in disaccordo","pn"],["da mesi","tem_con"]],tags:["arg","tem_con"]},
+{text:"Insieme con gli amici d'infanzia Marco ha attraversato l'Europa in bicicletta.",parts:[["Insieme con gli amici d'infanzia","comp"],["Marco","sogg"],["ha attraversato","pv"],["l'Europa","ogg"],["in bicicletta","mez"]],tags:["comp","ogg","mez"]}
 ];
 
 // ============================================================
