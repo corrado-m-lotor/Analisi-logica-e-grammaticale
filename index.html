@@ -2555,24 +2555,26 @@ function openGramm(){show('scrGrammHome');buildGrammTopics()}
 function buildGrammTopics(){
   var gt=document.getElementById('grammTopics');gt.innerHTML='';
   // Sezione Modi
-  var mh=document.createElement('div');mh.className='topic-section-label';mh.textContent='🎯 Modi';gt.appendChild(mh);
+  var mh=document.createElement('div');mh.className='topic-section-label';mh.textContent='🎯 Seleziona i modi da esercitare:';gt.appendChild(mh);
   GRAMM_MODI.forEach(function(m){
-    var b=document.createElement('button');b.className='topic-btn';b.textContent=m.name;b.dataset.id=m.id;
+    var b=document.createElement('button');b.className='topic-btn';b.textContent=m.name;b.dataset.id=m.id;b.dataset.type='modo';
     b.onclick=function(){b.classList.toggle('selected');updateGrammStart()};
     gt.appendChild(b);
   });
-  // Sezione Diatesi
-  var dh=document.createElement('div');dh.className='topic-section-label';dh.style.marginTop='12px';dh.textContent='🔄 Diatesi';gt.appendChild(dh);
-  [{id:"pass",name:"Passiva"},{id:"rifl",name:"Riflessiva"}].forEach(function(d){
-    var b=document.createElement('button');b.className='topic-btn';b.textContent=d.name;b.dataset.id=d.id;
+  // Sezione Diatesi — filtro opzionale
+  var dh=document.createElement('div');dh.className='topic-section-label';dh.style.marginTop='12px';dh.textContent='🔄 Includi anche forme:';gt.appendChild(dh);
+  var dhSub=document.createElement('div');dhSub.style.cssText='text-align:center;color:var(--text2);font-size:.75rem;margin-bottom:6px';
+  dhSub.textContent='(di default solo forma attiva — seleziona per aggiungere)';gt.appendChild(dhSub);
+  [{id:"pass",name:"Passive"},{id:"rifl",name:"Riflessive"}].forEach(function(d){
+    var b=document.createElement('button');b.className='topic-btn';b.textContent=d.name;b.dataset.id=d.id;b.dataset.type='diatesi';
     b.onclick=function(){b.classList.toggle('selected');updateGrammStart()};
     gt.appendChild(b);
   });
   updateGrammStart();
 }
 function updateGrammStart(){
-  var sel=[];document.querySelectorAll('#grammTopics .topic-btn.selected').forEach(function(b){sel.push(b.dataset.id)});
-  document.getElementById('btnStartGramm').disabled=sel.length===0;
+  var modiSel=[];document.querySelectorAll('#grammTopics .topic-btn[data-type="modo"].selected').forEach(function(b){modiSel.push(b.dataset.id)});
+  document.getElementById('btnStartGramm').disabled=modiSel.length===0;
 }
 function toggleAllGramm(){
   var btns=document.querySelectorAll('#grammTopics .topic-btn');
@@ -2581,10 +2583,22 @@ function toggleAllGramm(){
   updateGrammStart();
 }
 function startGramm(){
-  var topics=[];document.querySelectorAll('#grammTopics .topic-btn.selected').forEach(function(b){topics.push(b.dataset.id)});
+  var modiSel=[];document.querySelectorAll('#grammTopics .topic-btn[data-type="modo"].selected').forEach(function(b){modiSel.push(b.dataset.id)});
+  var diatSel=[];document.querySelectorAll('#grammTopics .topic-btn[data-type="diatesi"].selected').forEach(function(b){diatSel.push(b.dataset.id)});
+  // Filtra: il verbo deve avere almeno un tag modo tra quelli selezionati
+  // E la diatesi deve essere 'attiva' oppure tra quelle selezionate
   var pool=[];
-  GRAMM_VERBS.forEach(function(v){var ok=false;v.tags.forEach(function(t){if(topics.indexOf(t)!==-1)ok=true});if(ok)pool.push(v)});
-  if(pool.length<QXL){alert('Non ci sono abbastanza forme verbali. Seleziona più modi.');return}
+  GRAMM_VERBS.forEach(function(v){
+    // Controlla che il modo sia selezionato
+    var modoOk=false;
+    v.tags.forEach(function(t){if(modiSel.indexOf(t)!==-1)modoOk=true});
+    if(!modoOk)return;
+    // Controlla la diatesi: attiva sempre inclusa, passiva/riflessiva solo se selezionate
+    if(v.d==='attiva'){pool.push(v);return}
+    if(v.d==='passiva'&&diatSel.indexOf('pass')!==-1){pool.push(v);return}
+    if(v.d==='riflessiva'&&diatSel.indexOf('rifl')!==-1){pool.push(v);return}
+  });
+  if(pool.length<QXL){alert('Non ci sono abbastanza forme verbali. Seleziona più modi o aggiungi diatesi.');return}
   GS.questions=shuffle(pool.slice()).slice(0,QXL);
   GS.qi=0;GS.score=0;GS.results=[];GS.replayMode=false;GRAMM_FLAGS=[];
   show('scrGrammGame');grammRenderQ();
@@ -2613,7 +2627,16 @@ function grammRenderQ(){
   var q=GS.questions[GS.qi],total=GS.questions.length;
   document.getElementById('grammProgText').textContent=(GS.qi+1)+' / '+total;
   document.getElementById('grammProgFill').style.width=((GS.qi+1)/total*100)+'%';
-  document.getElementById('grammSentText').innerHTML=q.s.replace(q.v,'<span class="verb-highlight">'+q.v+'</span>');
+  // Highlight case-insensitive (verbo può iniziare minuscolo ma frase con maiuscola)
+  var hlIdx=q.s.toLowerCase().indexOf(q.v.toLowerCase());
+  if(hlIdx!==-1){
+    var before=q.s.substring(0,hlIdx);
+    var match=q.s.substring(hlIdx,hlIdx+q.v.length);
+    var after=q.s.substring(hlIdx+q.v.length);
+    document.getElementById('grammSentText').innerHTML=before+'<span class="verb-highlight">'+match+'</span>'+after;
+  } else {
+    document.getElementById('grammSentText').innerHTML=q.s;
+  }
   GS.answers={};
 
   var steps=document.getElementById('grammSteps');
