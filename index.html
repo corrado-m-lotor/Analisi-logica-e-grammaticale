@@ -289,6 +289,18 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
   .a11y-panel{right:8px;width:calc(100vw - 24px);max-width:300px}
   .a11y-toggle{top:8px;right:8px;width:40px;height:40px;font-size:1rem}
 }
+
+/* Analisi della Frase — combined mode */
+.frase-word-chip{display:inline-block;padding:6px 14px;margin:3px;border-radius:20px;cursor:pointer;font-size:.95rem;font-family:var(--serif);transition:all .15s;border:2px solid var(--border)}
+.frase-word-chip.pending{background:var(--bg2);color:var(--text)}
+.frase-word-chip.active{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.05)}
+.frase-word-chip.done{background:#22c55e33;border-color:#22c55e;color:var(--text)}
+.frase-word-chip.skip{opacity:.4;cursor:default}
+.frase-word-label{text-align:center;font-size:1.1rem;font-weight:700;color:var(--accent);margin:12px 0 8px;font-family:var(--serif)}
+.frase-pos-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+.frase-pos-btn{padding:6px 16px;border-radius:16px;border:2px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;font-size:.85rem;transition:all .15s}
+.frase-pos-btn.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.frase-pos-btn:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -346,7 +358,13 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">📖</div>
       <div class="mc-title">Analisi Grammaticale</div>
       <div class="mc-desc">Analizza le singole parole — articolo, nome, verbo</div>
-      <div class="mc-badge">3 categorie · 289 forme verificate</div>
+      <div class="mc-badge">3 categorie · 379 forme verificate</div>
+    </div>
+    <div class="menu-card" onclick="openFraseMenu()">
+      <div class="mc-icon">🧩</div>
+      <div class="mc-title">Analisi della Frase</div>
+      <div class="mc-desc">Analizza articoli, nomi e verbi nella stessa frase — modalità combinata espandibile</div>
+      <div class="mc-badge" id="badgeFrase">30 frasi verificate</div>
     </div>
   </div>
 </div>
@@ -418,13 +436,13 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">📰</div>
       <div class="mc-title">L'Articolo</div>
       <div class="mc-desc">Determinativo, indeterminativo o partitivo — genere e numero</div>
-      <div class="mc-badge" id="badgeArt">56 forme verificate</div>
+      <div class="mc-badge" id="badgeArt">74 forme verificate</div>
     </div>
     <div class="menu-card" onclick="openNome()">
       <div class="mc-icon">🏷️</div>
       <div class="mc-title">Il Nome</div>
       <div class="mc-desc">Comune o proprio, concreto o astratto, struttura e significato</div>
-      <div class="mc-badge" id="badgeNome">61 forme verificate</div>
+      <div class="mc-badge" id="badgeNome">81 forme verificate</div>
     </div>
     <div class="menu-card" onclick="openGramm()">
       <div class="mc-icon">✏️</div>
@@ -1513,7 +1531,26 @@ var GRAMM_ARTICLES=[
 {a:"degli",s:"Degli amici ci hanno invitato a cena.",tipo:"part",genere:"m",numero:"plur",tags:["part"]},
 {a:"delle",s:"Delle ragazze cantano nel coro.",tipo:"part",genere:"f",numero:"plur",tags:["part"]},
 {a:"delle",s:"Ho raccolto delle conchiglie sulla spiaggia.",tipo:"part",genere:"f",numero:"plur",tags:["part"]},
-{a:"delle",s:"Delle nuvole scure coprono il cielo.",tipo:"part",genere:"f",numero:"plur",tags:["part"]}
+{a:"delle",s:"Delle nuvole scure coprono il cielo.",tipo:"part",genere:"f",numero:"plur",tags:["part"]},
+// ============ NUOVI ARTICOLI — BILANCIAMENTO ============
+{a:"lo",s:"Lo zaino è troppo pesante.",tipo:"det",genere:"m",numero:"sing",tags:["det"]},
+{a:"lo",s:"Lo specchio riflette la luce.",tipo:"det",genere:"m",numero:"sing",tags:["det"]},
+{a:"gli",s:"Gli occhiali sono sul comodino.",tipo:"det",genere:"m",numero:"plur",tags:["det"]},
+{a:"gli",s:"Gli alberi perdono le foglie in autunno.",tipo:"det",genere:"m",numero:"plur",tags:["det"]},
+{a:"le",s:"Le finestre sono spalancate.",tipo:"det",genere:"f",numero:"plur",tags:["det"]},
+{a:"le",s:"Le chiavi sono nella borsa.",tipo:"det",genere:"f",numero:"plur",tags:["det"]},
+{a:"l'",s:"L'orologio segna le tre.",tipo:"det",genere:"m",numero:"sing",tags:["det"]},
+{a:"l'",s:"L'acqua del rubinetto è fresca.",tipo:"det",genere:"f",numero:"sing",tags:["det"]},
+{a:"un'",s:"Un'amica mi ha telefonato stamattina.",tipo:"indet",genere:"f",numero:"sing",tags:["indet"]},
+{a:"un'",s:"Un'idea geniale mi è venuta in mente.",tipo:"indet",genere:"f",numero:"sing",tags:["indet"]},
+{a:"uno",s:"Uno studente ha fatto una domanda.",tipo:"indet",genere:"m",numero:"sing",tags:["indet"]},
+{a:"uno",s:"Uno gnomo decorava il giardino.",tipo:"indet",genere:"m",numero:"sing",tags:["indet"]},
+{a:"del",s:"Del fumo usciva dal camino.",tipo:"part",genere:"m",numero:"sing",tags:["part"]},
+{a:"del",s:"Vuoi del pane con la zuppa?",tipo:"part",genere:"m",numero:"sing",tags:["part"]},
+{a:"della",s:"Della sabbia si era accumulata sul pavimento.",tipo:"part",genere:"f",numero:"sing",tags:["part"]},
+{a:"della",s:"Ho bevuto della limonata fresca.",tipo:"part",genere:"f",numero:"sing",tags:["part"]},
+{a:"dello",s:"Dello zucchero è caduto per terra.",tipo:"part",genere:"m",numero:"sing",tags:["part"]},
+{a:"dell'",s:"Dell'acqua era rimasta nella bottiglia.",tipo:"part",genere:"f",numero:"sing",tags:["part"]}
 ];
 
 // ============================================================
@@ -1586,7 +1623,35 @@ var GRAMM_NOMI=[
 {n:"Tevere",s:"Il Tevere attraversa la città di Roma.",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
 {n:"Dante",s:"Dante scrisse la Divina Commedia.",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
 {n:"Milano",s:"Milano è famosa per la moda e il design.",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
-{n:"Everest",s:"L'Everest è la montagna più alta del mondo.",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]}
+{n:"Everest",s:"L'Everest è la montagna più alta del mondo.",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
+// ============ NUOVI NOMI — BILANCIAMENTO ============
+// Più plurali
+{n:"cani",s:"I cani abbaiano nel cortile.",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["comune","concreto","primitivo"]},
+{n:"finestre",s:"Le finestre della scuola sono grandi.",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["comune","concreto","primitivo"]},
+{n:"ragazzi",s:"I ragazzi corrono nel parco.",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["comune","concreto","primitivo"]},
+{n:"sedie",s:"Le sedie sono tutte occupate.",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["comune","concreto","primitivo"]},
+// Più astratti
+{n:"tristezza",s:"La tristezza si leggeva nei suoi occhi.",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale",tags:["comune","astratto","primitivo"]},
+{n:"pazienza",s:"La pazienza è una grande virtù.",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale",tags:["comune","astratto","primitivo"]},
+{n:"amicizia",s:"L'amicizia va coltivata ogni giorno.",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale",tags:["comune","astratto","primitivo"]},
+// Più derivati
+{n:"giocatore",s:"Il giocatore ha segnato un gol.",tipo:"comune",genere:"m",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale",tags:["comune","concreto","derivato"]},
+{n:"insegnante",s:"L'insegnante spiega la lezione.",tipo:"comune",genere:"m",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale",tags:["comune","concreto","derivato"]},
+{n:"fioriera",s:"La fioriera del balcone è piena di gerani.",tipo:"comune",genere:"f",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale",tags:["comune","concreto","derivato"]},
+// Più alterati
+{n:"fratellino",s:"Il fratellino di Luca è simpatico.",tipo:"comune",genere:"m",numero:"sing",struttura:"alterato",significato:"concreto",quantita:"individuale",tags:["comune","concreto","alterato"]},
+{n:"donnone",s:"Quel donnone ci ha spaventato.",tipo:"comune",genere:"m",numero:"sing",struttura:"alterato",significato:"concreto",quantita:"individuale",tags:["comune","concreto","alterato"]},
+// Più composti
+{n:"capogiro",s:"Mi è venuto un capogiro improvviso.",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"concreto",quantita:"individuale",tags:["comune","concreto","composto"]},
+{n:"passatempo",s:"La lettura è il mio passatempo preferito.",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"astratto",quantita:"individuale",tags:["comune","astratto","composto"]},
+// Più collettivi
+{n:"orchestra",s:"L'orchestra suona un brano di Mozart.",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo",tags:["comune","collettivo","primitivo"]},
+{n:"stormo",s:"Uno stormo di rondini attraversa il cielo.",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo",tags:["comune","collettivo","primitivo"]},
+// Più propri
+{n:"Napoli",s:"Napoli si affaccia sul golfo.",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
+{n:"Firenze",s:"Firenze è la culla del Rinascimento.",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
+{n:"Alpi",s:"Le Alpi separano l'Italia dalla Francia.",tipo:"proprio",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]},
+{n:"Lucia",s:"Lucia ha vinto la gara di corsa.",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale",tags:["proprio","concreto","primitivo"]}
 ];
 
 // ============================================================
@@ -2867,6 +2932,591 @@ function grammShowResults(){
   });
   renderGrammFlagged();
 }
+// ============================================================
+//  ANALISI DELLA FRASE — DATA & ENGINE
+// ============================================================
+// POS types available (expandable)
+var FRASE_POS_TYPES=[
+  {id:"articolo",name:"Articolo",icon:"📰"},
+  {id:"nome",name:"Nome",icon:"🏷️"},
+  {id:"verbo",name:"Verbo",icon:"✏️"}
+];
+
+// Each sentence: s=frase, elements=array of words to analyze
+// pos: articolo|nome|verbo (expandable with aggettivo, pronome, etc.)
+var FRASE_DATA=[
+{s:"Il gatto dorme sul divano.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"gatto",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"dorme",pos:"verbo",c:"3a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"}
+]},
+{s:"La luna illumina il sentiero.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"luna",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"illumina",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"sentiero",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"I ragazzi corrono nel parco.",elements:[
+  {w:"I",pos:"articolo",tipo:"det",genere:"m",numero:"plur"},
+  {w:"ragazzi",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"corrono",pos:"verbo",c:"2a",m:"Indicativo",t:"Presente",p:"3a plur.",d:"attiva"}
+]},
+{s:"Le stelle brillano nel cielo.",elements:[
+  {w:"Le",pos:"articolo",tipo:"det",genere:"f",numero:"plur"},
+  {w:"stelle",pos:"nome",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"brillano",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a plur.",d:"attiva"}
+]},
+{s:"Un fiore profuma di primavera.",elements:[
+  {w:"Un",pos:"articolo",tipo:"indet",genere:"m",numero:"sing"},
+  {w:"fiore",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"profuma",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"}
+]},
+{s:"La squadra ha vinto il campionato.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"squadra",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"ha vinto",pos:"verbo",c:"2a",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"campionato",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il panettiere sforna il pane ogni mattina.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"panettiere",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale"},
+  {w:"sforna",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"pane",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Una casetta spuntava tra gli alberi.",elements:[
+  {w:"Una",pos:"articolo",tipo:"indet",genere:"f",numero:"sing"},
+  {w:"casetta",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"alterato",significato:"concreto",quantita:"individuale"},
+  {w:"spuntava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"gli",pos:"articolo",tipo:"det",genere:"m",numero:"plur"},
+  {w:"alberi",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il terremoto ha fatto tremare la città.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"terremoto",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"concreto",quantita:"individuale"},
+  {w:"ha fatto",pos:"verbo",c:"propria",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"città",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La felicità non si compra con il denaro.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"felicità",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"},
+  {w:"compra",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"denaro",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il gattino gioca con il gomitolo.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"gattino",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"alterato",significato:"concreto",quantita:"individuale"},
+  {w:"gioca",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"gomitolo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Degli studenti hanno superato l'esame.",elements:[
+  {w:"Degli",pos:"articolo",tipo:"part",genere:"m",numero:"plur"},
+  {w:"studenti",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"hanno superato",pos:"verbo",c:"1a",m:"Indicativo",t:"Passato prossimo",p:"3a plur.",d:"attiva"},
+  {w:"esame",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La folla applaudì lo spettacolo.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"folla",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"applaudì",pos:"verbo",c:"3a",m:"Indicativo",t:"Passato remoto",p:"3a sing.",d:"attiva"},
+  {w:"lo",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"spettacolo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Roma è la capitale d'Italia.",elements:[
+  {w:"Roma",pos:"nome",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"è",pos:"verbo",c:"propria",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"capitale",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"Italia",pos:"nome",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il capostazione diede il segnale.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"capostazione",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"concreto",quantita:"individuale"},
+  {w:"diede",pos:"verbo",c:"propria",m:"Indicativo",t:"Passato remoto",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"segnale",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"L'orchestra suonava un brano famoso.",elements:[
+  {w:"L'",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"orchestra",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"suonava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"un",pos:"articolo",tipo:"indet",genere:"m",numero:"sing"},
+  {w:"brano",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il coraggio viene premiato.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"coraggio",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"},
+  {w:"viene premiato",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"passiva"}
+]},
+{s:"Uno stormo attraversava il cielo.",elements:[
+  {w:"Uno",pos:"articolo",tipo:"indet",genere:"m",numero:"sing"},
+  {w:"stormo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"attraversava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"cielo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Dante scrisse la Divina Commedia.",elements:[
+  {w:"Dante",pos:"nome",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"scrisse",pos:"verbo",c:"2a",m:"Indicativo",t:"Passato remoto",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",genere:"f",numero:"sing"}
+]},
+{s:"La libreria vende dei libri antichi.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"libreria",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale"},
+  {w:"vende",pos:"verbo",c:"2a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"dei",pos:"articolo",tipo:"part",genere:"m",numero:"plur"},
+  {w:"libri",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La pazienza è una grande virtù.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"pazienza",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"},
+  {w:"è",pos:"verbo",c:"propria",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"una",pos:"articolo",tipo:"indet",genere:"f",numero:"sing"},
+  {w:"virtù",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"}
+]},
+{s:"Il portafoglio conteneva delle banconote.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"portafoglio",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"concreto",quantita:"individuale"},
+  {w:"conteneva",pos:"verbo",c:"2a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"delle",pos:"articolo",tipo:"part",genere:"f",numero:"plur"},
+  {w:"banconote",pos:"nome",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Marco leggerà il libro domani.",elements:[
+  {w:"Marco",pos:"nome",tipo:"proprio",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"leggerà",pos:"verbo",c:"2a",m:"Indicativo",t:"Futuro semplice",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"libro",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La speranza muove il mondo.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"speranza",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"},
+  {w:"muove",pos:"verbo",c:"2a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"mondo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Il gregge pascolava sui prati.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",genere:"m",numero:"sing"},
+  {w:"gregge",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"pascolava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"}
+]},
+{s:"Firenze è la culla del Rinascimento.",elements:[
+  {w:"Firenze",pos:"nome",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"è",pos:"verbo",c:"propria",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"culla",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La porta è stata chiusa dal vento.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"porta",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"è stata chiusa",pos:"verbo",c:"2a",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"passiva"},
+  {w:"vento",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"I cani abbaiano nel cortile.",elements:[
+  {w:"I",pos:"articolo",tipo:"det",genere:"m",numero:"plur"},
+  {w:"cani",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"abbaiano",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a plur.",d:"attiva"}
+]},
+{s:"Lucia ha vinto la gara di corsa.",elements:[
+  {w:"Lucia",pos:"nome",tipo:"proprio",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"ha vinto",pos:"verbo",c:"2a",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",genere:"f",numero:"sing"},
+  {w:"gara",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Dell'acqua era rimasta nella bottiglia.",elements:[
+  {w:"Dell'",pos:"articolo",tipo:"part",genere:"f",numero:"sing"},
+  {w:"acqua",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"era rimasta",pos:"verbo",c:"propria",m:"Indicativo",t:"Trapassato prossimo",p:"3a sing.",d:"attiva"}
+]}
+];
+
+var FS={questions:[],qi:0,score:0,results:[],answers:{},currentWord:-1,wordAnswers:[]};
+var FRASE_FLAGS=[];
+
+function openFraseMenu(){
+  show('scrFraseHome');
+  buildFrasePosFilter();
+}
+
+function buildFrasePosFilter(){
+  var c=document.getElementById('frasePosTags');c.innerHTML='';
+  FRASE_POS_TYPES.forEach(function(p){
+    var b=document.createElement('button');b.className='topic-btn selected';
+    b.textContent=p.icon+' '+p.name;b.dataset.id=p.id;
+    b.onclick=function(){b.classList.toggle('selected');updateFraseStart()};
+    c.appendChild(b);
+  });
+  updateFraseStart();
+}
+
+function updateFraseStart(){
+  var sel=[];
+  document.querySelectorAll('#frasePosTags .topic-btn.selected').forEach(function(b){sel.push(b.dataset.id)});
+  var count=0;
+  FRASE_DATA.forEach(function(fr){
+    var hasAll=true;
+    sel.forEach(function(s){
+      var found=false;
+      fr.elements.forEach(function(e){if(e.pos===s)found=true});
+      if(!found)hasAll=false;
+    });
+    if(hasAll)count++;
+  });
+  var btn=document.getElementById('btnStartFrase');
+  btn.disabled=count<1;
+  btn.textContent=count<1?'Seleziona almeno una POS':'Inizia ('+count+' frasi) ▶';
+}
+
+function startFrase(){
+  var sel=[];
+  document.querySelectorAll('#frasePosTags .topic-btn.selected').forEach(function(b){sel.push(b.dataset.id)});
+  var pool=[];
+  FRASE_DATA.forEach(function(fr){
+    var hasAll=true;
+    sel.forEach(function(s){
+      var found=false;
+      fr.elements.forEach(function(e){if(e.pos===s)found=true});
+      if(!found)hasAll=false;
+    });
+    if(hasAll)pool.push({s:fr.s,elements:fr.elements.filter(function(e){return sel.indexOf(e.pos)!==-1})});
+  });
+  if(pool.length<1){alert('Non ci sono frasi disponibili.');return}
+  var n=Math.min(pool.length,QXL);
+  FS.questions=shuffle(pool.slice()).slice(0,n);
+  FS.qi=0;FS.score=0;FS.results=[];FRASE_FLAGS=[];
+  show('scrFraseGame');fraseRenderQ();
+}
+
+function fraseRenderQ(){
+  var q=FS.questions[FS.qi];
+  var total=FS.questions.length;
+  document.getElementById('fraseProgText')=(FS.qi+1)+' / '+total;
+  var pct=((FS.qi)/total*100);
+  document.getElementById('fraseProgFill').style.width=pct+'%';
+  document.getElementById('fraseProgText').textContent=(FS.qi+1)+' / '+total;
+
+  // Show sentence with highlighted elements
+  var sHTML=q.s;
+  q.elements.forEach(function(el,idx){
+    var lo=sHTML.toLowerCase().indexOf(el.w.toLowerCase());
+    if(lo!==-1){
+      var before=sHTML.substring(0,lo);
+      var match=sHTML.substring(lo,lo+el.w.length);
+      var after=sHTML.substring(lo+el.w.length);
+      sHTML=before+'<u data-idx="'+idx+'">'+match+'</u>'+after;
+    }
+  });
+  document.getElementById('fraseSentText').innerHTML=sHTML;
+
+  // Build word chips
+  var row=document.getElementById('fraseWordsRow');row.innerHTML='';
+  FS.wordAnswers=[];
+  q.elements.forEach(function(el,idx){
+    FS.wordAnswers.push({pos:null,answers:{}});
+    var chip=document.createElement('span');
+    chip.className='frase-word-chip pending';
+    chip.textContent=el.w;
+    chip.dataset.idx=idx;
+    chip.onclick=function(){fraseSelectWord(idx)};
+    row.appendChild(chip);
+  });
+  FS.currentWord=-1;
+  document.getElementById('fraseAnalysisPanel').style.display='none';
+  document.getElementById('btnFraseCheck').disabled=true;
+  document.getElementById('btnFraseFlag').classList.remove('flagged');
+}
+
+function fraseSelectWord(idx){
+  FS.currentWord=idx;
+  var q=FS.questions[FS.qi];
+  var el=q.elements[idx];
+  // Update chips
+  document.querySelectorAll('#fraseWordsRow .frase-word-chip').forEach(function(c){
+    c.classList.remove('active');
+    if(parseInt(c.dataset.idx)===idx)c.classList.add('active');
+  });
+  // Show analysis panel
+  var panel=document.getElementById('fraseAnalysisPanel');
+  panel.style.display='block';
+  document.getElementById('fraseWordLabel').textContent='📝 '+el.w;
+
+  // Build POS selection + property steps
+  var steps=document.getElementById('fraseSteps');steps.innerHTML='';
+  var wa=FS.wordAnswers[idx];
+
+  // POS row
+  var posLabel=document.createElement('div');posLabel.className='step-label';posLabel.textContent='Parte del discorso:';
+  steps.appendChild(posLabel);
+  var posRow=document.createElement('div');posRow.className='frase-pos-row';
+  FRASE_POS_TYPES.forEach(function(p){
+    // Only show POS types that are in the current filter
+    var selPOS=[];
+    document.querySelectorAll('#frasePosTags .topic-btn.selected').forEach(function(b){selPOS.push(b.dataset.id)});
+    if(selPOS.indexOf(p.id)===-1)return;
+    var b=document.createElement('button');
+    b.className='frase-pos-btn'+(wa.pos===p.id?' selected':'');
+    b.textContent=p.icon+' '+p.name;
+    b.onclick=function(){
+      wa.pos=p.id;wa.answers={};
+      posRow.querySelectorAll('.frase-pos-btn').forEach(function(x){x.classList.remove('selected')});
+      b.classList.add('selected');
+      buildFrasePropertySteps(idx);
+      fraseCheckReady();
+    };
+    posRow.appendChild(b);
+  });
+  steps.appendChild(posRow);
+
+  // Property steps (if POS already selected)
+  var propDiv=document.createElement('div');propDiv.id='fraseProps_'+idx;
+  steps.appendChild(propDiv);
+  if(wa.pos)buildFrasePropertySteps(idx);
+}
+
+function buildFrasePropertySteps(idx){
+  var wa=FS.wordAnswers[idx];
+  var div=document.getElementById('fraseProps_'+idx);div.innerHTML='';
+  if(wa.pos==='articolo'){
+    div.appendChild(makeStepGroup('Tipo',['determinativo','indeterminativo','partitivo'],'fraseTipo_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Genere',['maschile','femminile'],'fraseGenere_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Numero',['singolare','plurale'],'fraseNumero_'+idx,wa,fraseCheckReady));
+  } else if(wa.pos==='nome'){
+    div.appendChild(makeStepGroup('Tipo',['comune','proprio'],'fraseTipoN_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Genere',['maschile','femminile'],'fraseGenereN_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Numero',['singolare','plurale'],'fraseNumeroN_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Struttura',['primitivo','derivato','alterato','composto'],'fraseStrutturaN_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Significato',['concreto','astratto'],'fraseSignificatoN_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Quantità',['individuale','collettivo'],'fraseQuantitaN_'+idx,wa,fraseCheckReady));
+  } else if(wa.pos==='verbo'){
+    div.appendChild(makeStepGroup('Diatesi',['attiva','passiva','riflessiva'],'fraseDiatesi_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Coniugazione',['1a','2a','3a','propria'],'fraseConiug_'+idx,wa,fraseCheckReady));
+    div.appendChild(makeStepGroup('Modo',['Indicativo','Congiuntivo','Condizionale','Imperativo','Infinito','Participio','Gerundio'],'fraseModo_'+idx,wa,function(){
+      fraseCheckReady();
+      // Build tempo based on modo
+      var tempoDiv=document.getElementById('fraseTempo_wrap_'+idx);
+      if(tempoDiv)tempoDiv.remove();
+      var personaDiv=document.getElementById('frasePersona_wrap_'+idx);
+      if(personaDiv)personaDiv.remove();
+      var modo=wa.answers['fraseModo_'+idx];
+      if(modo){
+        var tempi=grammGetTempi(modo);
+        var tw=makeStepGroup('Tempo',tempi,'fraseTempo_'+idx,wa,fraseCheckReady);
+        tw.id='fraseTempo_wrap_'+idx;
+        div.appendChild(tw);
+        var modiFiniti=['Indicativo','Congiuntivo','Condizionale','Imperativo'];
+        if(modiFiniti.indexOf(modo)!==-1){
+          var persone=modo==='Imperativo'?['2a sing.','1a plur.','2a plur.']:['1a sing.','2a sing.','3a sing.','1a plur.','2a plur.','3a plur.'];
+          var pw=makeStepGroup('Persona',persone,'frasePersona_'+idx,wa,fraseCheckReady);
+          pw.id='frasePersona_wrap_'+idx;
+          div.appendChild(pw);
+        } else {
+          wa.answers['frasePersona_'+idx]='—';
+          fraseCheckReady();
+        }
+      }
+    }));
+  }
+}
+
+function fraseCheckReady(){
+  var q=FS.questions[FS.qi];
+  var allDone=true;
+  q.elements.forEach(function(el,idx){
+    var wa=FS.wordAnswers[idx];
+    if(!wa.pos){allDone=false;return}
+    if(wa.pos==='articolo'){
+      if(!wa.answers['fraseTipo_'+idx]||!wa.answers['fraseGenere_'+idx]||!wa.answers['fraseNumero_'+idx])allDone=false;
+    } else if(wa.pos==='nome'){
+      if(!wa.answers['fraseTipoN_'+idx]||!wa.answers['fraseGenereN_'+idx]||!wa.answers['fraseNumeroN_'+idx]||!wa.answers['fraseStrutturaN_'+idx]||!wa.answers['fraseSignificatoN_'+idx]||!wa.answers['fraseQuantitaN_'+idx])allDone=false;
+    } else if(wa.pos==='verbo'){
+      if(!wa.answers['fraseDiatesi_'+idx]||!wa.answers['fraseConiug_'+idx]||!wa.answers['fraseModo_'+idx]||!wa.answers['fraseTempo_'+idx]||!wa.answers['frasePersona_'+idx])allDone=false;
+    }
+    // Update chip
+    var chip=document.querySelectorAll('#fraseWordsRow .frase-word-chip')[idx];
+    if(chip){
+      var done=wa.pos&&!false; // simplified — check if all fields filled
+      // More precise check
+      var thisDone=true;
+      if(!wa.pos)thisDone=false;
+      else if(wa.pos==='articolo'&&(!wa.answers['fraseTipo_'+idx]||!wa.answers['fraseGenere_'+idx]||!wa.answers['fraseNumero_'+idx]))thisDone=false;
+      else if(wa.pos==='nome'&&(!wa.answers['fraseTipoN_'+idx]||!wa.answers['fraseGenereN_'+idx]||!wa.answers['fraseNumeroN_'+idx]||!wa.answers['fraseStrutturaN_'+idx]||!wa.answers['fraseSignificatoN_'+idx]||!wa.answers['fraseQuantitaN_'+idx]))thisDone=false;
+      else if(wa.pos==='verbo'&&(!wa.answers['fraseDiatesi_'+idx]||!wa.answers['fraseConiug_'+idx]||!wa.answers['fraseModo_'+idx]||!wa.answers['fraseTempo_'+idx]||!wa.answers['frasePersona_'+idx]))thisDone=false;
+      if(thisDone){chip.classList.add('done');chip.classList.remove('pending')}
+    }
+  });
+  document.getElementById('btnFraseCheck').disabled=!allDone;
+}
+
+function fraseResetCurrent(){
+  FS.wordAnswers=[];
+  var q=FS.questions[FS.qi];
+  q.elements.forEach(function(){FS.wordAnswers.push({pos:null,answers:{}})});
+  FS.currentWord=-1;
+  document.getElementById('fraseAnalysisPanel').style.display='none';
+  document.getElementById('btnFraseCheck').disabled=true;
+  document.querySelectorAll('#fraseWordsRow .frase-word-chip').forEach(function(c){
+    c.className='frase-word-chip pending';
+  });
+}
+
+function flagFraseSentence(){
+  var idx=FS.qi;
+  var fi=FRASE_FLAGS.indexOf(idx);
+  if(fi===-1)FRASE_FLAGS.push(idx);else FRASE_FLAGS.splice(fi,1);
+  document.getElementById('btnFraseFlag').classList.toggle('flagged');
+}
+
+function fraseCheckAnswer(){
+  var q=FS.questions[FS.qi];
+  var allWordsCorrect=true;
+  var wordResults=[];
+  q.elements.forEach(function(el,idx){
+    var wa=FS.wordAnswers[idx];
+    var checks=[];
+    // Check POS
+    checks.push({label:'Parte del discorso',correct:el.pos,given:wa.pos});
+    if(wa.pos!==el.pos){
+      // Wrong POS — everything else is wrong too
+      wordResults.push({word:el.w,allCorrect:false,checks:checks});
+      allWordsCorrect=false;
+      return;
+    }
+    if(el.pos==='articolo'){
+      var tipoMap={det:'determinativo',indet:'indeterminativo',part:'partitivo'};
+      var genMap={m:'maschile',f:'femminile'};
+      var numMap={sing:'singolare',plur:'plurale'};
+      checks.push({label:'Tipo',correct:tipoMap[el.tipo],given:wa.answers['fraseTipo_'+idx]});
+      checks.push({label:'Genere',correct:genMap[el.genere],given:wa.answers['fraseGenere_'+idx]});
+      checks.push({label:'Numero',correct:numMap[el.numero],given:wa.answers['fraseNumero_'+idx]});
+    } else if(el.pos==='nome'){
+      var genMap2={m:'maschile',f:'femminile'};
+      var numMap2={sing:'singolare',plur:'plurale'};
+      checks.push({label:'Tipo',correct:el.tipo,given:wa.answers['fraseTipoN_'+idx]});
+      checks.push({label:'Genere',correct:genMap2[el.genere],given:wa.answers['fraseGenereN_'+idx]});
+      checks.push({label:'Numero',correct:numMap2[el.numero],given:wa.answers['fraseNumeroN_'+idx]});
+      checks.push({label:'Struttura',correct:el.struttura,given:wa.answers['fraseStrutturaN_'+idx]});
+      checks.push({label:'Significato',correct:el.significato,given:wa.answers['fraseSignificatoN_'+idx]});
+      checks.push({label:'Quantità',correct:el.quantita,given:wa.answers['fraseQuantitaN_'+idx]});
+    } else if(el.pos==='verbo'){
+      checks.push({label:'Diatesi',correct:el.d,given:wa.answers['fraseDiatesi_'+idx]});
+      checks.push({label:'Coniugazione',correct:el.c,given:wa.answers['fraseConiug_'+idx]});
+      checks.push({label:'Modo',correct:el.m,given:wa.answers['fraseModo_'+idx]});
+      checks.push({label:'Tempo',correct:el.t,given:wa.answers['fraseTempo_'+idx]});
+      checks.push({label:'Persona',correct:el.p,given:wa.answers['frasePersona_'+idx]});
+    }
+    var wordOk=true;
+    checks.forEach(function(ch){if(ch.given!==ch.correct)wordOk=false});
+    if(!wordOk)allWordsCorrect=false;
+    wordResults.push({word:el.w,allCorrect:wordOk,checks:checks});
+  });
+  if(allWordsCorrect)FS.score++;
+  FS.results.push({sentence:q.s,wordResults:wordResults,allCorrect:allWordsCorrect});
+  showFeedback(allWordsCorrect?'✅':'❌',allWordsCorrect?'Corretto!':'Ricontrolla');
+
+  // Disable all buttons
+  document.querySelectorAll('#fraseSteps .cat-btn, .frase-pos-btn').forEach(function(b){b.onclick=null;b.style.cursor='default'});
+  document.querySelectorAll('#fraseWordsRow .frase-word-chip').forEach(function(c){c.onclick=null;c.style.cursor='default'});
+  document.getElementById('btnFraseCheck').disabled=true;
+
+  var delay=allWordsCorrect?1200:getGrammErrDelay();
+  if(delay===0&&!allWordsCorrect){
+    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
+    nb.onclick=function(){nb.remove();FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()};
+    document.getElementById('fraseSteps').parentNode.appendChild(nb);
+  } else {
+    setTimeout(function(){FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()},delay);
+  }
+}
+
+function fraseShowResults(){
+  show('scrFraseResults');
+  var total=FS.results.length;
+  var pct=total?Math.round(FS.score/total*100):0;
+  var el=document.getElementById('fraseScorePct');el.textContent=pct+'%';
+  el.className='score-big'+(pct>=70?'':pct>=50?' medium':' low');
+  document.getElementById('fraseScoreLbl').textContent=FS.score+' / '+total+' frasi corrette';
+  var rl=document.getElementById('fraseReviewList');rl.innerHTML='<h2>Riepilogo</h2>';
+  FS.results.forEach(function(r){
+    var div=document.createElement('div');div.className='review-item'+(r.allCorrect?' correct':'');
+    var h='<div class="review-sentence">'+r.sentence+'</div>';
+    if(!r.allCorrect){
+      r.wordResults.forEach(function(wr){
+        if(!wr.allCorrect){
+          h+='<div class="review-detail"><b>'+wr.word+'</b>: ';
+          wr.checks.forEach(function(ch){
+            if(ch.given!==ch.correct)h+=ch.label+': <span class="wrong-text">'+(ch.given||'—')+'</span> → <span class="right">'+ch.correct+'</span> · ';
+          });
+          h+='</div>';
+        }
+      });
+    }
+    div.innerHTML=h;rl.appendChild(div);
+  });
+  // Flagged
+  var fl=document.getElementById('fraseFlaggedList');fl.innerHTML='';
+  if(FRASE_FLAGS.length>0){
+    fl.innerHTML='<h2>🚩 Segnalate</h2>';
+    FRASE_FLAGS.forEach(function(fi){
+      var d=document.createElement('div');d.className='review-item';
+      d.innerHTML='<div class="review-sentence">'+FS.questions[fi].s+'</div>';
+      fl.appendChild(d);
+    });
+  }
+}
+
 </script>
+
+<!-- ========== ANALISI DELLA FRASE: Home ========== -->
+<div class="screen" id="scrFraseHome">
+  <button class="back-btn" onclick="goMainMenu()">← Menu principale</button>
+  <h1>🧩 Analisi della Frase</h1>
+  <p class="subtitle">Analizza articoli, nomi e verbi nella stessa frase</p>
+  <p style="text-align:center;color:var(--text2);font-size:.85rem;margin-bottom:16px">Seleziona le parti del discorso da analizzare:</p>
+  <div class="topic-grid" id="frasePosTags"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btnStartFrase" onclick="startFrase()">Inizia ▶</button>
+  </div>
+</div>
+
+<!-- ========== ANALISI DELLA FRASE: Game ========== -->
+<div class="screen" id="scrFraseGame">
+  <button class="back-btn" onclick="if(confirm('Vuoi abbandonare la sessione?'))goMainMenu()">← Menu</button>
+  <div class="progress-text" id="fraseProgText">1 / 10</div>
+  <div class="progress-bar"><div class="progress-fill" id="fraseProgFill"></div></div>
+  <div class="sentence-box">
+    <div class="sentence-text" id="fraseSentText"></div>
+  </div>
+  <p style="text-align:center;color:var(--text2);font-size:.8rem;margin-bottom:6px" id="fraseInstruction">Tocca una parola evidenziata per analizzarla:</p>
+  <div id="fraseWordsRow" class="parts-row"></div>
+  <div id="fraseAnalysisPanel" style="display:none">
+    <div class="frase-word-label" id="fraseWordLabel"></div>
+    <div id="fraseSteps"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="fraseResetCurrent()">↺ Resetta</button>
+    <button class="btn btn-flag" id="btnFraseFlag" onclick="flagFraseSentence()">🚩</button>
+    <button class="btn btn-primary" id="btnFraseCheck" onclick="fraseCheckAnswer()" disabled>Verifica ✓</button>
+  </div>
+</div>
+
+<!-- ========== ANALISI DELLA FRASE: Results ========== -->
+<div class="screen" id="scrFraseResults">
+  <button class="back-btn" onclick="goMainMenu()">← Menu</button>
+  <h1>Risultati — Analisi della Frase</h1>
+  <div class="score-card">
+    <div class="score-circle"><span class="score-big" id="fraseScorePct">0%</span></div>
+    <div class="score-label" id="fraseScoreLbl">0 / 0 parole corrette</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="openFraseMenu()">🏠 Torna alla selezione</button>
+    <button class="btn btn-primary" onclick="startFrase()">🔄 Riprova</button>
+  </div>
+  <div id="fraseReviewList" class="review-list"></div>
+  <div id="fraseFlaggedList" class="review-list"></div>
+</div>
 </body>
 </html>
