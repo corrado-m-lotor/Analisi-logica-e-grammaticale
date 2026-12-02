@@ -430,7 +430,7 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">✏️</div>
       <div class="mc-title">Il Verbo</div>
       <div class="mc-desc">Diatesi, coniugazione, modo, tempo, persona</div>
-      <div class="mc-badge">172 forme verificate</div>
+      <div class="mc-badge">224 forme verificate</div>
     </div>
   </div>
 </div>
@@ -1693,7 +1693,7 @@ var GRAMM_VERBS=[
 {v:"parlato",s:"Ho parlato con Marco.",c:"1a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
 {v:"letto",s:"Il libro letto era bello.",c:"2a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
 {v:"partito",s:"Il treno è partito.",c:"3a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
-{v:"scritto",s:"La lettera è stata scritta.",c:"2a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
+{v:"scritto",s:"Il tema è stato scritto bene.",c:"2a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
 {v:"dormito",s:"Ho dormito bene.",c:"3a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
 {v:"stato",s:"È stato bello.",c:"propria",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
 // GERUNDIO
@@ -1817,7 +1817,80 @@ var GRAMM_VERBS=[
 {v:"essersi svegliato",s:"Dopo essersi svegliato, fece colazione.",c:"1a",m:"Infinito",t:"Passato",p:"—",d:"riflessiva",tags:["inf","rifl"]},
 // GERUNDIO RIFLESSIVO
 {v:"vestendosi",s:"Vestendosi in fretta, uscì di casa.",c:"3a",m:"Gerundio",t:"Presente",p:"—",d:"riflessiva",tags:["ger","rifl"]},
-{v:"essendosi preparato",s:"Essendosi preparato bene, superò l'esame.",c:"1a",m:"Gerundio",t:"Passato",p:"—",d:"riflessiva",tags:["ger","rifl"]}
+{v:"essendosi preparato",s:"Essendosi preparato bene, superò l'esame.",c:"1a",m:"Gerundio",t:"Passato",p:"—",d:"riflessiva",tags:["ger","rifl"]},
+// ============ NUOVE FORME — BILANCIAMENTO ============
+// CONGIUNTIVO — più tempi e persone
+{v:"studi",s:"È importante che tu studi ogni giorno.",c:"1a",m:"Congiuntivo",t:"Presente",p:"2a sing.",d:"attiva",tags:["cong"]},
+{v:"capiscano",s:"Spero che capiscano la lezione.",c:"3a",m:"Congiuntivo",t:"Presente",p:"3a plur.",d:"attiva",tags:["cong"]},
+{v:"vogliate",s:"Spero che vogliate partecipare.",c:"propria",m:"Congiuntivo",t:"Presente",p:"2a plur.",d:"attiva",tags:["cong"]},
+{v:"leggessi",s:"Voleva che io leggessi quel romanzo.",c:"2a",m:"Congiuntivo",t:"Imperfetto",p:"1a sing.",d:"attiva",tags:["cong"]},
+{v:"dormissimo",s:"Era meglio che dormissimo un po'.",c:"3a",m:"Congiuntivo",t:"Imperfetto",p:"1a plur.",d:"attiva",tags:["cong"]},
+{v:"avessero capito",s:"Pensavo che avessero capito tutto.",c:"3a",m:"Congiuntivo",t:"Trapassato",p:"3a plur.",d:"attiva",tags:["cong"]},
+{v:"fosse arrivato",s:"Non sapevo che fosse arrivato.",c:"1a",m:"Congiuntivo",t:"Trapassato",p:"3a sing.",d:"attiva",tags:["cong"]},
+{v:"abbia vinto",s:"Credo che abbia vinto la gara.",c:"2a",m:"Congiuntivo",t:"Passato",p:"3a sing.",d:"attiva",tags:["cong"]},
+{v:"abbiano finito",s:"Spero che abbiano finito i compiti.",c:"3a",m:"Congiuntivo",t:"Passato",p:"3a plur.",d:"attiva",tags:["cong"]},
+// CONGIUNTIVO PASSIVO — più forme
+{v:"fosse stata costruita",s:"Pensavo che fosse stata costruita prima.",c:"3a",m:"Congiuntivo",t:"Trapassato",p:"3a sing.",d:"passiva",tags:["cong","pass"]},
+{v:"sia stato invitato",s:"Credo che sia stato invitato anche Marco.",c:"1a",m:"Congiuntivo",t:"Passato",p:"3a sing.",d:"passiva",tags:["cong","pass"]},
+// CONGIUNTIVO RIFLESSIVO — più forme
+{v:"si sia svegliato",s:"Credo che si sia svegliato tardi.",c:"1a",m:"Congiuntivo",t:"Passato",p:"3a sing.",d:"riflessiva",tags:["cong","rifl"]},
+{v:"si vestisse",s:"Volevo che si vestisse in fretta.",c:"3a",m:"Congiuntivo",t:"Imperfetto",p:"3a sing.",d:"riflessiva",tags:["cong","rifl"]},
+// CONDIZIONALE — più forme
+{v:"dormirei",s:"Io dormirei volentieri fino a tardi.",c:"3a",m:"Condizionale",t:"Presente",p:"1a sing.",d:"attiva",tags:["cond"]},
+{v:"scrivereste",s:"Voi scrivereste una lettera?",c:"2a",m:"Condizionale",t:"Presente",p:"2a plur.",d:"attiva",tags:["cond"]},
+{v:"capirebbero",s:"I ragazzi capirebbero la spiegazione.",c:"3a",m:"Condizionale",t:"Presente",p:"3a plur.",d:"attiva",tags:["cond"]},
+{v:"avrei dormito",s:"Io avrei dormito di più.",c:"3a",m:"Condizionale",t:"Passato",p:"1a sing.",d:"attiva",tags:["cond"]},
+{v:"avrebbero scritto",s:"Loro avrebbero scritto la relazione.",c:"2a",m:"Condizionale",t:"Passato",p:"3a plur.",d:"attiva",tags:["cond"]},
+// CONDIZIONALE PASSIVO
+{v:"sarebbe stato punito",s:"Senza scuse sarebbe stato punito.",c:"3a",m:"Condizionale",t:"Passato",p:"3a sing.",d:"passiva",tags:["cond","pass"]},
+{v:"sarebbero premiati",s:"I migliori sarebbero premiati.",c:"1a",m:"Condizionale",t:"Presente",p:"3a plur.",d:"passiva",tags:["cond","pass"]},
+// CONDIZIONALE RIFLESSIVO
+{v:"si laverebbe",s:"Il bambino si laverebbe da solo.",c:"1a",m:"Condizionale",t:"Presente",p:"3a sing.",d:"riflessiva",tags:["cond","rifl"]},
+{v:"si sarebbe svegliato",s:"Marco si sarebbe svegliato prima.",c:"1a",m:"Condizionale",t:"Passato",p:"3a sing.",d:"riflessiva",tags:["cond","rifl"]},
+// IMPERATIVO — più persone e coniugazioni
+{v:"corri",s:"Corri più veloce!",c:"2a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"attiva",tags:["imp"]},
+{v:"aprite",s:"Aprite i libri a pagina dieci!",c:"3a",m:"Imperativo",t:"Presente",p:"2a plur.",d:"attiva",tags:["imp"]},
+{v:"ascolta",s:"Ascolta bene la spiegazione!",c:"1a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"attiva",tags:["imp"]},
+{v:"studiate",s:"Studiate per l'interrogazione!",c:"1a",m:"Imperativo",t:"Presente",p:"2a plur.",d:"attiva",tags:["imp"]},
+{v:"dormi",s:"Dormi ancora un po'!",c:"3a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"attiva",tags:["imp"]},
+// IMPERATIVO RIFLESSIVO
+{v:"siediti",s:"Siediti al tuo posto!",c:"2a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"riflessiva",tags:["imp","rifl"]},
+{v:"preparatevi",s:"Preparatevi per l'uscita!",c:"1a",m:"Imperativo",t:"Presente",p:"2a plur.",d:"riflessiva",tags:["imp","rifl"]},
+// INFINITO — più forme
+{v:"correre",s:"Correre fa bene alla salute.",c:"2a",m:"Infinito",t:"Presente",p:"—",d:"attiva",tags:["inf"]},
+{v:"capire",s:"Capire la grammatica è fondamentale.",c:"3a",m:"Infinito",t:"Presente",p:"—",d:"attiva",tags:["inf"]},
+{v:"aver dormito",s:"Dopo aver dormito, si sentì meglio.",c:"3a",m:"Infinito",t:"Passato",p:"—",d:"attiva",tags:["inf"]},
+{v:"aver scritto",s:"Dopo aver scritto la lettera, la spedì.",c:"2a",m:"Infinito",t:"Passato",p:"—",d:"attiva",tags:["inf"]},
+// INFINITO PASSIVO
+{v:"essere punito",s:"Essere punito non è mai piacevole.",c:"3a",m:"Infinito",t:"Presente",p:"—",d:"passiva",tags:["inf","pass"]},
+// INFINITO RIFLESSIVO
+{v:"vestirsi",s:"Vestirsi bene è importante.",c:"3a",m:"Infinito",t:"Presente",p:"—",d:"riflessiva",tags:["inf","rifl"]},
+// PARTICIPIO — più forme
+{v:"corrente",s:"L'acqua corrente è potabile.",c:"2a",m:"Participio",t:"Presente",p:"—",d:"attiva",tags:["part"]},
+{v:"dormiente",s:"La principessa dormiente fu svegliata.",c:"3a",m:"Participio",t:"Presente",p:"—",d:"attiva",tags:["part"]},
+{v:"mangiato",s:"Ho mangiato un panino.",c:"1a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
+{v:"capito",s:"Non ho capito la domanda.",c:"3a",m:"Participio",t:"Passato",p:"—",d:"attiva",tags:["part"]},
+// PARTICIPIO PASSIVO
+{v:"costruito",s:"Il palazzo costruito di recente è moderno.",c:"3a",m:"Participio",t:"Passato",p:"—",d:"passiva",tags:["part","pass"]},
+// GERUNDIO — più forme
+{v:"scrivendo",s:"Scrivendo il tema, si concentrò.",c:"2a",m:"Gerundio",t:"Presente",p:"—",d:"attiva",tags:["ger"]},
+{v:"studiando",s:"Studiando ogni giorno, migliorò.",c:"1a",m:"Gerundio",t:"Presente",p:"—",d:"attiva",tags:["ger"]},
+{v:"avendo mangiato",s:"Avendo mangiato troppo, si sentì male.",c:"1a",m:"Gerundio",t:"Passato",p:"—",d:"attiva",tags:["ger"]},
+{v:"avendo studiato",s:"Avendo studiato bene, superò l'esame.",c:"1a",m:"Gerundio",t:"Passato",p:"—",d:"attiva",tags:["ger"]},
+{v:"essendo arrivato",s:"Essendo arrivato tardi, perse il treno.",c:"1a",m:"Gerundio",t:"Passato",p:"—",d:"attiva",tags:["ger"]},
+// GERUNDIO PASSIVO
+{v:"essendo lodato",s:"Essendo lodato spesso, si montò la testa.",c:"1a",m:"Gerundio",t:"Presente",p:"—",d:"passiva",tags:["ger","pass"]},
+// GERUNDIO RIFLESSIVO
+{v:"lavandosi",s:"Lavandosi le mani, notò un taglio.",c:"1a",m:"Gerundio",t:"Presente",p:"—",d:"riflessiva",tags:["ger","rifl"]},
+// INDICATIVO — rinforzo tempi meno coperti
+// Trapassato remoto (solo 4 forme, nessun passivo/riflessivo)
+{v:"ebbe finito",s:"Quando ebbe finito, uscì.",c:"3a",m:"Indicativo",t:"Trapassato remoto",p:"3a sing.",d:"attiva",tags:["ind"]},
+// Futuro anteriore (solo 3+1 forme)
+{v:"avrò finito",s:"Domani avrò finito il progetto.",c:"3a",m:"Indicativo",t:"Futuro anteriore",p:"1a sing.",d:"attiva",tags:["ind"]},
+{v:"sarà arrivato",s:"A quest'ora sarà arrivato a casa.",c:"1a",m:"Indicativo",t:"Futuro anteriore",p:"3a sing.",d:"attiva",tags:["ind"]},
+// Indicativo riflessivo — trapassato prossimo
+{v:"si era preparato",s:"Marco si era preparato per l'esame.",c:"1a",m:"Indicativo",t:"Trapassato prossimo",p:"3a sing.",d:"riflessiva",tags:["ind","rifl"]},
+{v:"si erano svegliati",s:"I ragazzi si erano svegliati presto.",c:"1a",m:"Indicativo",t:"Trapassato prossimo",p:"3a plur.",d:"riflessiva",tags:["ind","rifl"]}
 ];
 
 // ============================================================
