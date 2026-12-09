@@ -12,7 +12,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg1:#0f172a;--bg2:#1e1b4b;--card:#1e293b;--card2:#334155;--text:#e2e8f0;--text2:#94a3b8;--accent:#818cf8;--accent2:#6366f1;--green:#34d399;--red:#f87171;--orange:#fbbf24;--radius:14px;--font:'DM Sans',sans-serif;--serif:'Literata',serif;--mono:'Space Mono',monospace}
 html,body{min-height:100vh;font-family:var(--font);background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-.container{max-width:820px;margin:0 auto;padding:16px}
+.container{max-width:820px;margin:0 auto;padding:16px;padding-top:56px}
 h1{font-size:1.6rem;font-weight:700;text-align:center;margin-bottom:4px}
 h2{font-size:1.2rem;font-weight:600;margin:16px 0 8px}
 .subtitle{text-align:center;color:var(--text2);font-size:.9rem;margin-bottom:20px}
@@ -182,7 +182,7 @@ h2{font-size:1.2rem;font-weight:600;margin:16px 0 8px}
 .lim-toggle .lim-icon{font-size:1.1rem}
 .lim-toggle.active{border-color:var(--green);background:rgba(52,211,153,.15);color:var(--green)}
 /* LIM mode — tutto più grande per la lavagna */
-body.lim-mode .container{max-width:1200px;padding:24px 32px}
+body.lim-mode .container{max-width:1200px;padding:24px 32px;padding-top:64px}
 body.lim-mode h1{font-size:2.2rem}
 body.lim-mode h2{font-size:1.6rem}
 body.lim-mode .subtitle{font-size:1.1rem}
@@ -220,7 +220,7 @@ body.lim-mode .lim-toggle{height:50px;font-size:.95rem;padding:0 18px 0 14px}
 body.lim-mode .flag-btn{font-size:1.1rem;padding:10px 20px}
 body.lim-mode .verb-highlight{font-size:1.5rem}
 @media(max-width:600px){
-  body.lim-mode .container{padding:16px}
+  body.lim-mode .container{padding:16px;padding-top:64px}
   body.lim-mode h1{font-size:1.8rem}
   body.lim-mode .sentence-text{font-size:1.4rem}
   body.lim-mode .part-chip{padding:10px 16px;font-size:1.1rem}
@@ -628,6 +628,29 @@ function setDSASize(s){DSA.size=s;applyDSA();saveDSA()}
 function setErrTime(t){DSA.errTime=t;applyDSA();saveDSA()}
 function getErrDelay(){if(DSA.errTime==='slow')return 6000;if(DSA.errTime==='manual')return 0;return 3500}
 function getGrammErrDelay(){if(DSA.errTime==='slow')return 5000;if(DSA.errTime==='manual')return 0;return 2500}
+/* Helper: mostra pulsanti "Rivedi 🔁" + "Avanti →" dopo errore.
+   stateObj: l'oggetto stato (LS/AS/NS/GS/FS)
+   parentEl: dove appendere i pulsanti
+   advanceFn: funzione per passare alla domanda successiva
+   renderFn: funzione per ri-renderizzare la domanda corrente
+   questionKey: 'questions' (default) — nome del campo array domande in stateObj
+*/
+function showReviewButtons(stateObj,parentEl,advanceFn,renderFn){
+  var wrap=document.createElement('div');wrap.className='err-action-row';wrap.style.cssText='display:flex;gap:10px;justify-content:center;margin-top:12px';
+  var rb=document.createElement('button');rb.className='btn btn-secondary';rb.textContent='Rivedi 🔁';
+  var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';
+  var timer=null;
+  var delay=0;
+  // Determina delay in base al contesto
+  if(stateObj===LS)delay=getErrDelay(); else delay=getGrammErrDelay();
+  function cleanup(){if(timer)clearTimeout(timer);wrap.remove()}
+  function doAdvance(){cleanup();advanceFn()}
+  function doReview(){cleanup();stateObj.questions.push(stateObj.questions[stateObj.qi]);advanceFn()}
+  rb.onclick=doReview;
+  nb.onclick=doAdvance;
+  wrap.appendChild(rb);wrap.appendChild(nb);parentEl.appendChild(wrap);
+  if(delay>0)timer=setTimeout(doAdvance,delay);
+}
 function toggleA11yPanel(){
   var p=document.getElementById('a11yPanel');var t=document.getElementById('a11yToggle');
   p.classList.toggle('open');t.classList.toggle('open');
@@ -2359,13 +2382,11 @@ function logHardCheckAnswer(){
   document.querySelectorAll('#logCatGrid .cat-btn').forEach(function(b){b.disabled=true});
   document.getElementById('btnLogCheck').disabled=true;
   if(ib){ib.onclick=null;ib.style.cursor='default'}
-  var delay=allCorrect?1200:getErrDelay();
-  if(delay===0&&!allCorrect){
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()};
-    document.getElementById('logCatGrid').parentNode.appendChild(nb);
+  if(allCorrect){
+    setTimeout(function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()},1200);
   } else {
-    setTimeout(function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()},delay);
+    var advFn=function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()};
+    showReviewButtons(LS,document.getElementById('logCatGrid').parentNode,advFn,logRenderQ);
   }
 }
 function logCheckAnswer(){
@@ -2387,14 +2408,11 @@ function logCheckAnswer(){
   chips.forEach(function(c){c.onclick=null;c.style.cursor='default'});
   document.querySelectorAll('#logCatGrid .cat-btn').forEach(function(b){b.disabled=true});
   document.getElementById('btnLogCheck').disabled=true;
-  var delay=allCorrect?1200:getErrDelay();
-  if(delay===0&&!allCorrect){
-    // Modalità manuale: mostra pulsante "Avanti"
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()};
-    document.getElementById('logCatGrid').parentNode.appendChild(nb);
+  if(allCorrect){
+    setTimeout(function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()},1200);
   } else {
-    setTimeout(function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()},delay);
+    var advFn=function(){LS.qi++;if(LS.qi<LS.questions.length)logRenderQ();else logShowResults()};
+    showReviewButtons(LS,document.getElementById('logCatGrid').parentNode,advFn,logRenderQ);
   }
 }
 function logShowResults(){
@@ -2524,13 +2542,11 @@ function artCheckAnswer(){
   showFeedback(allCorrect?'✅':'❌',allCorrect?'Corretto!':'Ricontrolla');
   document.querySelectorAll('#artSteps .cat-btn').forEach(function(b){b.onclick=null;b.style.cursor='default'});
   document.getElementById('btnArtCheck').disabled=true;
-  var delay=allCorrect?1200:getGrammErrDelay();
-  if(delay===0&&!allCorrect){
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();AS.qi++;if(AS.qi<AS.questions.length)artRenderQ();else artShowResults()};
-    document.getElementById('artSteps').parentNode.appendChild(nb);
+  if(allCorrect){
+    setTimeout(function(){AS.qi++;if(AS.qi<AS.questions.length)artRenderQ();else artShowResults()},1200);
   } else {
-    setTimeout(function(){AS.qi++;if(AS.qi<AS.questions.length)artRenderQ();else artShowResults()},delay);
+    var advFn=function(){AS.qi++;if(AS.qi<AS.questions.length)artRenderQ();else artShowResults()};
+    showReviewButtons(AS,document.getElementById('artSteps').parentNode,advFn,artRenderQ);
   }
 }
 function artShowResults(){
@@ -2657,13 +2673,11 @@ function nomeCheckAnswer(){
   showFeedback(allCorrect?'✅':'❌',allCorrect?'Corretto!':'Ricontrolla');
   document.querySelectorAll('#nomeSteps .cat-btn').forEach(function(b){b.onclick=null;b.style.cursor='default'});
   document.getElementById('btnNomeCheck').disabled=true;
-  var delay=allCorrect?1200:getGrammErrDelay();
-  if(delay===0&&!allCorrect){
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();NS.qi++;if(NS.qi<NS.questions.length)nomeRenderQ();else nomeShowResults()};
-    document.getElementById('nomeSteps').parentNode.appendChild(nb);
+  if(allCorrect){
+    setTimeout(function(){NS.qi++;if(NS.qi<NS.questions.length)nomeRenderQ();else nomeShowResults()},1200);
   } else {
-    setTimeout(function(){NS.qi++;if(NS.qi<NS.questions.length)nomeRenderQ();else nomeShowResults()},delay);
+    var advFn=function(){NS.qi++;if(NS.qi<NS.questions.length)nomeRenderQ();else nomeShowResults()};
+    showReviewButtons(NS,document.getElementById('nomeSteps').parentNode,advFn,nomeRenderQ);
   }
 }
 function nomeShowResults(){
@@ -2904,13 +2918,11 @@ function grammCheckAnswer(){
   document.querySelectorAll('#grammSteps .cat-btn').forEach(function(b){b.onclick=null;b.style.cursor='default'});
   document.getElementById('btnGrammCheck').disabled=true;
 
-  var delay=allCorrect?1200:getGrammErrDelay();
-  if(delay===0&&!allCorrect){
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();GS.qi++;if(GS.qi<GS.questions.length)grammRenderQ();else grammShowResults()};
-    document.getElementById('grammSteps').parentNode.appendChild(nb);
+  if(allCorrect){
+    setTimeout(function(){GS.qi++;if(GS.qi<GS.questions.length)grammRenderQ();else grammShowResults()},1200);
   } else {
-    setTimeout(function(){GS.qi++;if(GS.qi<GS.questions.length)grammRenderQ();else grammShowResults()},delay);
+    var advFn=function(){GS.qi++;if(GS.qi<GS.questions.length)grammRenderQ();else grammShowResults()};
+    showReviewButtons(GS,document.getElementById('grammSteps').parentNode,advFn,grammRenderQ);
   }
 }
 
@@ -3427,13 +3439,11 @@ function fraseCheckAnswer(){
   document.querySelectorAll('#fraseWordsRow .frase-word-chip').forEach(function(c){c.onclick=null;c.style.cursor='default'});
   document.getElementById('btnFraseCheck').disabled=true;
 
-  var delay=allWordsCorrect?1200:getGrammErrDelay();
-  if(delay===0&&!allWordsCorrect){
-    var nb=document.createElement('button');nb.className='btn btn-primary';nb.textContent='Avanti →';nb.style.marginTop='12px';
-    nb.onclick=function(){nb.remove();FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()};
-    document.getElementById('fraseSteps').parentNode.appendChild(nb);
+  if(allWordsCorrect){
+    setTimeout(function(){FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()},1200);
   } else {
-    setTimeout(function(){FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()},delay);
+    var advFn=function(){FS.qi++;if(FS.qi<FS.questions.length)fraseRenderQ();else fraseShowResults()};
+    showReviewButtons(FS,document.getElementById('fraseSteps').parentNode,advFn,fraseRenderQ);
   }
 }
 
