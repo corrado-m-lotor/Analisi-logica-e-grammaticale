@@ -364,7 +364,7 @@ body.dsa-contrast .cat-tip,body.dsa-contrast .review-tip{color:#a5b4fc}
       <div class="mc-icon">🧩</div>
       <div class="mc-title">Analisi della Frase</div>
       <div class="mc-desc">Analizza articoli, nomi e verbi nella stessa frase — modalità combinata espandibile</div>
-      <div class="mc-badge" id="badgeFrase">30 frasi verificate</div>
+      <div class="mc-badge" id="badgeFrase">59 frasi verificate</div>
     </div>
   </div>
 </div>
@@ -3146,6 +3146,200 @@ var FRASE_DATA=[
   {w:"Dell'",pos:"articolo",tipo:"part",forma:"composto",genere:"f",numero:"sing"},
   {w:"acqua",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
   {w:"era rimasta",pos:"verbo",c:"propria",m:"Indicativo",t:"Trapassato prossimo",p:"3a sing.",d:"attiva"}
+]},
+// --- Congiuntivo ---
+{s:"Credo che il ragazzo studi la lezione.",elements:[
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"ragazzo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"studi",pos:"verbo",c:"1a",m:"Congiuntivo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"lezione",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Speravo che la pioggia cessasse.",elements:[
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"pioggia",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"cessasse",pos:"verbo",c:"1a",m:"Congiuntivo",t:"Imperfetto",p:"3a sing.",d:"attiva"}
+]},
+{s:"Penso che il treno sia partito.",elements:[
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"treno",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"sia partito",pos:"verbo",c:"3a",m:"Congiuntivo",t:"Passato",p:"3a sing.",d:"attiva"}
+]},
+{s:"Credevo che la lettera fosse stata spedita.",elements:[
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"lettera",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"fosse stata spedita",pos:"verbo",c:"3a",m:"Congiuntivo",t:"Trapassato",p:"3a sing.",d:"passiva"}
+]},
+{s:"Bisogna che i bambini si lavino le mani.",elements:[
+  {w:"i",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"plur"},
+  {w:"bambini",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"si lavino",pos:"verbo",c:"1a",m:"Congiuntivo",t:"Presente",p:"3a plur.",d:"riflessiva"},
+  {w:"le",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"plur"},
+  {w:"mani",pos:"nome",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Condizionale ---
+{s:"Il professore correggerebbe i compiti volentieri.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"professore",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"correggerebbe",pos:"verbo",c:"2a",m:"Condizionale",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"i",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"plur"},
+  {w:"compiti",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La nonna avrebbe preparato la torta.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"nonna",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"avrebbe preparato",pos:"verbo",c:"1a",m:"Condizionale",t:"Passato",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"torta",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"I giocatori si allenerebbero ogni giorno.",elements:[
+  {w:"I",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"plur"},
+  {w:"giocatori",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"derivato",significato:"concreto",quantita:"individuale"},
+  {w:"si allenerebbero",pos:"verbo",c:"1a",m:"Condizionale",t:"Presente",p:"3a plur.",d:"riflessiva"}
+]},
+// --- Imperativo ---
+{s:"Apri la finestra!",elements:[
+  {w:"Apri",pos:"verbo",c:"3a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"finestra",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Chiudete il quaderno!",elements:[
+  {w:"Chiudete",pos:"verbo",c:"2a",m:"Imperativo",t:"Presente",p:"2a plur.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"quaderno",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Alzati dalla sedia!",elements:[
+  {w:"Alzati",pos:"verbo",c:"1a",m:"Imperativo",t:"Presente",p:"2a sing.",d:"riflessiva"},
+  {w:"sedia",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Passiva ---
+{s:"Il tema è stato corretto dal professore.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"tema",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"è stato corretto",pos:"verbo",c:"2a",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"passiva"},
+  {w:"professore",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Le mele vengono raccolte in autunno.",elements:[
+  {w:"Le",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"plur"},
+  {w:"mele",pos:"nome",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"vengono raccolte",pos:"verbo",c:"2a",m:"Indicativo",t:"Presente",p:"3a plur.",d:"passiva"},
+  {w:"autunno",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La canzone sarebbe stata cantata dal coro.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"canzone",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"sarebbe stata cantata",pos:"verbo",c:"1a",m:"Condizionale",t:"Passato",p:"3a sing.",d:"passiva"},
+  {w:"coro",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"}
+]},
+// --- Riflessiva ---
+{s:"Il bambino si veste da solo.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"bambino",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"si veste",pos:"verbo",c:"3a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"riflessiva"}
+]},
+{s:"La ragazza si è pettinata i capelli.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"ragazza",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"si è pettinata",pos:"verbo",c:"1a",m:"Indicativo",t:"Passato prossimo",p:"3a sing.",d:"riflessiva"},
+  {w:"i",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"plur"},
+  {w:"capelli",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Infinito ---
+{s:"Leggere un libro arricchisce la mente.",elements:[
+  {w:"Leggere",pos:"verbo",c:"2a",m:"Infinito",t:"Presente",p:"—",d:"attiva"},
+  {w:"un",pos:"articolo",tipo:"indet",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"libro",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"arricchisce",pos:"verbo",c:"3a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"mente",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"}
+]},
+// --- Participio ---
+{s:"Il ponte crollato bloccava la strada.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"ponte",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"crollato",pos:"verbo",c:"1a",m:"Participio",t:"Passato",p:"—",d:"attiva"},
+  {w:"bloccava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"strada",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Gerundio ---
+{s:"Camminando nel bosco, il ragazzo trovò un sentiero.",elements:[
+  {w:"Camminando",pos:"verbo",c:"1a",m:"Gerundio",t:"Presente",p:"—",d:"attiva"},
+  {w:"bosco",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"ragazzo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"trovò",pos:"verbo",c:"1a",m:"Indicativo",t:"Passato remoto",p:"3a sing.",d:"attiva"},
+  {w:"un",pos:"articolo",tipo:"indet",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"sentiero",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Partitivi + nomi vari ---
+{s:"Del pane avanzava sulla tavola.",elements:[
+  {w:"Del",pos:"articolo",tipo:"part",forma:"composto",genere:"m",numero:"sing"},
+  {w:"pane",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"avanzava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"tavola",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Delle farfalle volavano nel giardino.",elements:[
+  {w:"Delle",pos:"articolo",tipo:"part",forma:"composto",genere:"f",numero:"plur"},
+  {w:"farfalle",pos:"nome",tipo:"comune",genere:"f",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"volavano",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a plur.",d:"attiva"},
+  {w:"giardino",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Nomi derivati, alterati, composti, astratti, collettivi ---
+{s:"Il pescatore riparava la rete.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"pescatore",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale"},
+  {w:"riparava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"},
+  {w:"la",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"rete",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"Un uccellino cantava sull'albero.",elements:[
+  {w:"Un",pos:"articolo",tipo:"indet",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"uccellino",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"alterato",significato:"concreto",quantita:"individuale"},
+  {w:"cantava",pos:"verbo",c:"1a",m:"Indicativo",t:"Imperfetto",p:"3a sing.",d:"attiva"}
+]},
+{s:"Il capoclasse legge l'avviso.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"capoclasse",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"composto",significato:"concreto",quantita:"individuale"},
+  {w:"legge",pos:"verbo",c:"2a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"l'",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"avviso",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La gentilezza conquista il rispetto.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"gentilezza",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"derivato",significato:"astratto",quantita:"individuale"},
+  {w:"conquista",pos:"verbo",c:"1a",m:"Indicativo",t:"Presente",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"rispetto",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"astratto",quantita:"individuale"}
+]},
+{s:"La comitiva visitò il museo.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"comitiva",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"collettivo"},
+  {w:"visitò",pos:"verbo",c:"1a",m:"Indicativo",t:"Passato remoto",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"museo",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Futuro ---
+{s:"Gli alunni scriveranno un tema.",elements:[
+  {w:"Gli",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"plur"},
+  {w:"alunni",pos:"nome",tipo:"comune",genere:"m",numero:"plur",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"scriveranno",pos:"verbo",c:"2a",m:"Indicativo",t:"Futuro semplice",p:"3a plur.",d:"attiva"},
+  {w:"un",pos:"articolo",tipo:"indet",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"tema",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+{s:"La notizia verrà pubblicata dal giornale.",elements:[
+  {w:"La",pos:"articolo",tipo:"det",forma:"semplice",genere:"f",numero:"sing"},
+  {w:"notizia",pos:"nome",tipo:"comune",genere:"f",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"},
+  {w:"verrà pubblicata",pos:"verbo",c:"1a",m:"Indicativo",t:"Futuro semplice",p:"3a sing.",d:"passiva"},
+  {w:"giornale",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
+]},
+// --- Trapassato prossimo ---
+{s:"Il pittore aveva dipinto il paesaggio.",elements:[
+  {w:"Il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"pittore",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"derivato",significato:"concreto",quantita:"individuale"},
+  {w:"aveva dipinto",pos:"verbo",c:"2a",m:"Indicativo",t:"Trapassato prossimo",p:"3a sing.",d:"attiva"},
+  {w:"il",pos:"articolo",tipo:"det",forma:"semplice",genere:"m",numero:"sing"},
+  {w:"paesaggio",pos:"nome",tipo:"comune",genere:"m",numero:"sing",struttura:"primitivo",significato:"concreto",quantita:"individuale"}
 ]}
 ];
 
